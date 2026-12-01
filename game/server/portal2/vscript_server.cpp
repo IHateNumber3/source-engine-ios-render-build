@@ -44,7 +44,7 @@ inline HSCRIPT ToHScript( CBaseEntity *pEnt )
 }
 
 // --- Объявление внешнего менеджера скриптов ---
-extern IScriptManager *scriptmanager;
+IScriptManager *scriptmanager = NULL;
 
 
 extern ScriptClassDesc_t * GetScriptDesc( CBaseEntity * );
