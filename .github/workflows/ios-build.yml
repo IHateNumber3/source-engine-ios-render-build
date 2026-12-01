@@ -47,9 +47,16 @@ jobs:
           cp -r temp_leak/vscript ./
           # Keep the server-side Entity Maker helper from the pinned Portal 2 source.
           test -s game/server/spawn_helper.nut
-          cmp temp_leak/game/server/spawn_helper.nut game/server/spawn_helper.nut
-          cmp temp_leak/game/server/vscript_server.nut game/server/portal2/vscript_server.nut
-          cmp temp_leak/game/client/vscript_client.nut game/client/portal2/vscript_client.nut
+          # The leaked .nut files may be stored as Windows-1252 while this
+          # repository keeps UTF-8. Normalize the source bytes before comparing.
+          compare_nut_source() {
+            local source="$1"
+            local target="$2"
+            iconv -f WINDOWS-1252 -t UTF-8 "$source" | cmp - "$target"
+          }
+          compare_nut_source temp_leak/game/server/spawn_helper.nut game/server/spawn_helper.nut
+          compare_nut_source temp_leak/game/server/vscript_server.nut game/server/portal2/vscript_server.nut
+          compare_nut_source temp_leak/game/client/vscript_client.nut game/client/portal2/vscript_client.nut
           grep -F '"spawn_helper.nut"' game/server/server_base.vpc
 
           # Restore the original Portal 2 client/server Squirrel bootstrap scripts.
