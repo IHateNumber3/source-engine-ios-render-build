@@ -101,6 +101,14 @@ bool VScriptClientInit()
 				ScriptRegisterFunction( g_pScriptVM, DoIncludeScript, "Execute a script (internal)" );
 				
 
+				// Register entity and game-specific script descriptors before mapspawn.
+				g_pScriptVM->RegisterAllClasses();
+
+				if ( GameRules() )
+				{
+					GameRules()->RegisterScriptFunctions();
+				}
+
 				//g_pScriptVM->RegisterInstance( &g_ScriptEntityIterator, "Entities" );
 
 				if ( scriptLanguage == SL_SQUIRREL )
