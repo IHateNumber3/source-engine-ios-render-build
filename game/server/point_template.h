@@ -12,6 +12,10 @@
 
 #define MAX_NUM_TEMPLATES		16
 
+void ScriptInstallPreSpawnHook();
+bool ScriptPreInstanceSpawn( CScriptScope *pScriptScope, CBaseEntity *pChild, string_t iszKeyValueData );
+void ScriptPostSpawn( CScriptScope *pScriptScope, CBaseEntity **ppEntities, int nEntities );
+
 struct template_t
 {
 	int			iTemplateIndex;
@@ -48,7 +52,8 @@ public:
 	int				GetTemplateIndexForTemplate( int iTemplate );
 
 	// Template instancing
-	bool			CreateInstance( const Vector &vecOrigin, const QAngle &vecAngles, CUtlVector<CBaseEntity*> *pEntities );
+	bool			CreateInstance( const Vector &vecOrigin, const QAngle &vecAngles, CUtlVector<CBaseEntity*> *pEntities, CBaseEntity *pEntityMaker = NULL, bool bCreateTime = false );
+	void			CreationComplete( const CUtlVector<CBaseEntity*> &entities );
 
 	// Inputs
 	void			InputForceSpawn( inputdata_t &inputdata );
