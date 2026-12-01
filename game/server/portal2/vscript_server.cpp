@@ -494,7 +494,7 @@ bool VScriptServerInit()
 				ScriptRegisterFunction( g_pScriptVM, SendToConsole, "Send a string to the console as a command" );
 				ScriptRegisterFunction( g_pScriptVM, GetMapName, "Get the name of the map.");
 				ScriptRegisterFunction( g_pScriptVM, LoopSinglePlayerMaps, "Run the single player maps in a continuous loop." );
-				ScriptRegisterFunction( g_pScriptVM, DoRecordAchievementEvent, "Records achievement event or progress." );
+				ScriptRegisterFunctionNamed( g_pScriptVM, DoRecordAchievementEvent, "RecordAchievementEvent", "Records achievement event or progress." );
 				ScriptRegisterFunctionNamed( g_pScriptVM, ScriptTraceLine, "TraceLine", "given 2 points & ent to ignore, return fraction along line that hits world or models" );
 
 				ScriptRegisterFunction( g_pScriptVM, Time, "Get the current server time" );
@@ -522,17 +522,19 @@ bool VScriptServerInit()
 
 				g_pScriptVM->RegisterInstance( &g_ScriptEntityIterator, "Entities" );
 
+				bool bBootstrapSucceeded = true;
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
 					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" ) == SCRIPT_ERROR )
 					{
-						Warning( "VScript: failed to initialize vscript_server.nut.\n" );
+						Warning( "VScript: failed to initialize vscript_server.nut; skipping mapspawn.\\n" );
+						bBootstrapSucceeded = false;
 					}
 				}
 
-				if ( !VScriptRunScript( "mapspawn", false ) )
+				if ( bBootstrapSucceeded && !VScriptRunScript( "mapspawn", false ) )
 				{
-					Warning( "VScript: failed to execute server mapspawn.nut.\n" );
+					Warning( "VScript: failed to execute server mapspawn.nut.\\n" );
 				}
 
 				VMPROF_SHOW( pszScriptLanguage, "virtual machine startup" );
