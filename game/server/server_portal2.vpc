@@ -18,7 +18,7 @@ $Configuration
 	}
 }
 
-$Project "Server (Portal)"
+$Project "Server (Portal 2)"
 {
 	$Folder	"Source Files"
 	{
@@ -307,6 +307,8 @@ $Project "Server (Portal)"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamemovement.cpp"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamerules.cpp"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamerules.h"
+			$File	"$SRCDIR\game\shared\portal2\portal_mp_gamerules.cpp"
+			$File	"$SRCDIR\game\shared\portal2\portal_mp_gamerules.h"
 			$File	"portal2\portal_gamestats.cpp"
 			$File	"portal2\portal_gamestats.h"
 			$File	"portal2\portal_physics_collisionevent.cpp"
