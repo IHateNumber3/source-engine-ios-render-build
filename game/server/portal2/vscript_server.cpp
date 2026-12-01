@@ -217,6 +217,9 @@ HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 
 HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 {
+	if ( !m_pKeyValues || !g_pScriptVM )
+		return NULL;
+
 	KeyValues *pKeyValues = m_pKeyValues->GetFirstSubKey();
 	if ( pKeyValues == NULL )
 		return NULL;
@@ -230,6 +233,9 @@ HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 
 HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 {
+	if ( !m_pKeyValues || !g_pScriptVM )
+		return NULL;
+
 	KeyValues *pKeyValues = m_pKeyValues->GetNextKey();
 	if ( pKeyValues == NULL )
 		return NULL;
@@ -452,6 +458,13 @@ static void DoEntFire( const char *pszTarget, const char *pszAction, const char 
 
 bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 {
+	if ( !pszScript || !*pszScript )
+	{
+		if ( g_pScriptVM )
+			g_pScriptVM->RaiseException( "DoIncludeScript requires a script name" );
+		return false;
+	}
+
 	if ( !g_pScriptVM )
 		return false;
 
