@@ -402,7 +402,7 @@ void TracePlayerBBoxForGround2( const Vector& start, const Vector& end, const Ve
 	VPROF( "TracePlayerBBoxForGround" );
 
 	CPortal_Player *pPortalPlayer = dynamic_cast<CPortal_Player *>(player->GetRefEHandle().Get());
-	CProp_Portal *pPlayerPortal = pPortalPlayer->m_hPortalEnvironment;
+	CProp_Portal *pPlayerPortal = pPortalPlayer ? pPortalPlayer->m_hPortalEnvironment.Get() : NULL;
 
 #ifndef CLIENT_DLL
 	if( pPlayerPortal && pPlayerPortal->m_PortalSimulator.IsReadyToSimulate() == false )
