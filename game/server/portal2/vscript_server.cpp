@@ -331,6 +331,9 @@ static void DoEntFire( const char *pszTarget, const char *pszAction, const char 
 
 bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 {
+	if ( !g_pScriptVM )
+		return false;
+
 	if ( !VScriptRunScript( pszScript, hScope, true ) )
 	{
 		g_pScriptVM->RaiseException( CFmtStr( "Failed to include script \"%s\"", ( pszScript ) ? pszScript : "unknown" ) );
@@ -479,7 +482,10 @@ bool VScriptServerInit()
 
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
-					g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" );
+					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" ) == SCRIPT_ERROR )
+					{
+						Warning( "VScript: failed to initialize vscript_server.nut.\n" );
+					}
 				}
 
 				VScriptRunScript( "mapspawn", false );
@@ -625,6 +631,7 @@ CON_COMMAND( script_reload_think, "Execute an activation script, replacing exist
 class CVScriptGameSystem : public CAutoGameSystemPerFrame
 {
 public:
+	CVScriptGameSystem() : m_bAllowEntityCreationInScripts( false ) {}
 	// Inherited from IAutoServerSystem
 	virtual void LevelInitPreEntity( void )
 	{
