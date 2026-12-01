@@ -39,7 +39,11 @@ jobs:
         if: ${{ inputs.game == 'portal2' || inputs.game == 'portal' }}
         run: |
           echo "===> Portal series detected. Injecting VScript..."
-          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/perilouswithadollarsign/cstrike15_src.git temp_leak
+          mkdir temp_leak
+          git -C temp_leak init
+          git -C temp_leak remote add origin https://github.com/perilouswithadollarsign/cstrike15_src.git
+          git -C temp_leak fetch --depth 1 origin f82112a2388b841d72cb62ca48ab1846dfcc11c8
+          git -C temp_leak checkout --detach FETCH_HEAD
           cp -r temp_leak/vscript ./
           rm -rf temp_leak
           cat > vscript/wscript <<'PY'
@@ -55,7 +59,7 @@ jobs:
           def build(bld):
               bld.shlib(
                   features='c cxx',
-                  source=bld.path.ant_glob('**/*.cpp'),
+                  source=bld.path.ant_glob('**/*.cpp', excl=['languages/gm/**', 'languages/python/**']),
                   target='vscript',
                   name='vscript',
                   includes=[
