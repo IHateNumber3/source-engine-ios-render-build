@@ -152,6 +152,7 @@ jobs:
                       '../common',
                   ],
                   defines=['VSCRIPT_DLL_EXPORT', 'LUA_MOD_CASE_INSENSITIVE'],
+                  cflags=['-fno-strict-aliasing'],
                   cxxflags=[
                       '-std=c++11',
                       '-fexceptions',
