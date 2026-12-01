@@ -603,7 +603,7 @@ bool LoadLocalMapPlayOrder( void )
 {
 	if ( !g_pFullFileSystem )
 	{
-		Warning( "VScript: filesystem is unavailable; cannot load map play order.\\n" );
+		Warning( "VScript: filesystem is unavailable; cannot load map play order.\n" );
 		return false;
 	}
 
@@ -627,7 +627,7 @@ bool LoadLocalMapPlayOrder( void )
 		}
 		else
 		{
-			Warning( "VScript: ignoring an invalid entry in the map play-order file.\\n" );
+			Warning( "VScript: ignoring an invalid entry in the map play-order file.\n" );
 		}
 	}
 
@@ -639,7 +639,7 @@ bool SaveLocalMapPlayOrder( void )
 {
 	if ( !g_pFullFileSystem )
 	{
-		Warning( "VScript: filesystem is unavailable; cannot save map play order.\\n" );
+		Warning( "VScript: filesystem is unavailable; cannot save map play order.\n" );
 		return false;
 	}
 
@@ -661,7 +661,7 @@ bool SaveLocalMapPlayOrder( void )
 
 	if ( !bSaved )
 	{
-		Warning( "VScript: failed to save the map play-order file.\\n" );
+		Warning( "VScript: failed to save the map play-order file.\n" );
 	}
 	return bSaved;
 }
