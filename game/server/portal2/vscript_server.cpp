@@ -315,6 +315,9 @@ static float FrameTime()
 
 static void SendToConsole( const char *pszCommand )
 {
+	if ( !pszCommand || !*pszCommand )
+		return;
+
 	CBasePlayer *pPlayer = UTIL_GetListenServerHost();
 	if ( !pPlayer )
 	{
@@ -379,6 +382,10 @@ static const char *DoUniqueString( const char *pszBase )
 
 static void DoEntFire( const char *pszTarget, const char *pszAction, const char *pszValue, float delay, HSCRIPT hActivator, HSCRIPT hCaller )
 {
+	pszTarget = pszTarget ? pszTarget : "";
+	pszAction = pszAction ? pszAction : "";
+	pszValue = pszValue ? pszValue : "";
+
 	const char *target = "", *action = "Use";
 	variant_t value;
 
@@ -426,6 +433,12 @@ bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 
 HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char *pszModelName, int iAnim )
 {
+	if ( !pszEntityName || !*pszEntityName || !pszModelName || !*pszModelName )
+	{
+		Warning( "VScript: CreateProp requires a valid entity classname and model name.\n" );
+		return NULL;
+	}
+
 	CBaseEntity *pEntity = CreateEntityByName( pszEntityName );
 	if ( !pEntity )
 	{
@@ -453,6 +466,9 @@ HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char
 //--------------------------------------------------------------------------------------------------
 static void DoEntFireByInstanceHandle( HSCRIPT hTarget, const char *pszAction, const char *pszValue, float delay, HSCRIPT hActivator, HSCRIPT hCaller )
 {
+	pszAction = pszAction ? pszAction : "";
+	pszValue = pszValue ? pszValue : "";
+
 	const char *action = "Use";
 	variant_t value;
 
