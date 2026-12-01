@@ -224,7 +224,7 @@ CON_COMMAND( script, "Run the text as a script" )
 		}
 		if ( !*pszEndQuote )
 		{
-			Log_Warning( LOG_VScript, "Unterminated quoted script command\\n" );
+			Log_Warning( LOG_VScript, "Unterminated quoted script command\n" );
 			return;
 		}
 		*((char *)pszEndQuote) = 0;
