@@ -341,12 +341,12 @@ CScriptKeyValues::~CScriptKeyValues( )
 //-----------------------------------------------------------------------------
 static float Time()
 {
-	return gpGlobals->curtime;
+	return gpGlobals ? gpGlobals->curtime : 0.0f;
 }
 
 static float FrameTime()
 {
-	return gpGlobals->frametime;
+	return gpGlobals ? gpGlobals->frametime : 0.0f;
 }
 
 static void SendToConsole( const char *pszCommand )
@@ -366,7 +366,7 @@ static void SendToConsole( const char *pszCommand )
 
 static const char *GetMapName()
 {
-	return STRING( gpGlobals->mapname );
+	return gpGlobals ? STRING( gpGlobals->mapname ) : "";
 }
 
 ConVar loopsingleplayermaps( "loopsingleplayermaps", "0", FCVAR_ARCHIVE, "Loop through single-player maps continuously." );
@@ -847,7 +847,7 @@ public:
 
 	virtual void FrameUpdatePostEntityThink() 
 	{ 
-		if ( g_pScriptVM )
+		if ( g_pScriptVM && gpGlobals )
 			g_pScriptVM->Frame( gpGlobals->frametime );
 	}
 
