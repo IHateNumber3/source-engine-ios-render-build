@@ -57,6 +57,26 @@ jobs:
               pass
 
           def build(bld):
+              # Valve's VScript build generates this header from init.nut before
+              # compiling vsquirrel.cpp. Reproduce texttoarray.pl byte-for-byte.
+              init_path = os.path.join(
+                  bld.path.abspath(),
+                  'languages', 'squirrel', 'vsquirrel', 'init.nut'
+              )
+              header_path = os.path.join(
+                  bld.path.abspath(),
+                  'languages', 'squirrel', 'vsquirrel', 'init_nut.h'
+              )
+              with open(init_path, 'rb') as source_file:
+                  init_data = source_file.read()
+              with open(header_path, 'w') as header_file:
+                  header_file.write('static unsigned char g_Script_init[] = {\\n    ')
+                  for index, byte in enumerate(init_data):
+                      header_file.write('0x%02x,' % byte)
+                      if index % 20 == 19:
+                          header_file.write('\\n    ')
+                  header_file.write('0x00\\n};\\n')
+
               bld.shlib(
                   features='c cxx',
                   source=bld.path.ant_glob('**/*.cpp', excl=['languages/gm/**', 'languages/python/**']),
