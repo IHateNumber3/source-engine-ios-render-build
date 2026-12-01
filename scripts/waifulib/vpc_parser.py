@@ -161,6 +161,12 @@ def parse_vpcs( env ,vpcs, basedir ):
 				for j in i.split(';'):
 					j = j.replace('$SRCDIR', basedir)
 					s = fix_dos_path(j.split('"')[1])
+					# VPC also lists runtime assets (for example Portal 2's
+					# vscript_client.nut and vscript_server.nut). They must stay
+					# in the game tree, but are not C/C++ translation units and
+					# must not be passed to Waf's compiler task generator.
+					if s.lower().endswith('.nut'):
+						continue
 					sources.append(s)
 
 		for i in ret['$Configuration']:
