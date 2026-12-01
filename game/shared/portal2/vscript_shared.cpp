@@ -218,12 +218,13 @@ CON_COMMAND( script, "Run the text as a script" )
 	{
 		pszScript++;
 		const char *pszEndQuote = pszScript;
-		while ( *pszEndQuote !=  '\"' )
+		while ( *pszEndQuote && *pszEndQuote != '\"' )
 		{
 			pszEndQuote++;
 		}
 		if ( !*pszEndQuote )
 		{
+			Log_Warning( LOG_VScript, "Unterminated quoted script command\\n" );
 			return;
 		}
 		*((char *)pszEndQuote) = 0;
