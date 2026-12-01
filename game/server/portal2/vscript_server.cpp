@@ -168,6 +168,9 @@ END_SCRIPTDESC();
 
 HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 {
+	if ( !m_pKeyValues || !g_pScriptVM )
+		return NULL;
+
 	KeyValues *pKeyValues = m_pKeyValues->FindKey(pszName);
 	if ( pKeyValues == NULL )
 		return NULL;
@@ -207,18 +210,27 @@ HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 
 int CScriptKeyValues::ScriptGetKeyValueInt( const char *pszName )
 {
+	if ( !m_pKeyValues )
+		return 0;
+
 	int i = m_pKeyValues->GetInt( pszName );
 	return i;
 }
 
 float CScriptKeyValues::ScriptGetKeyValueFloat( const char *pszName )
 {
+	if ( !m_pKeyValues )
+		return 0.0f;
+
 	float f = m_pKeyValues->GetFloat( pszName );
 	return f;
 }
 
 const char *CScriptKeyValues::ScriptGetKeyValueString( const char *pszName )
 {
+	if ( !m_pKeyValues )
+		return "";
+
 	const char *psz = m_pKeyValues->GetString( pszName );
 	return psz;
 }
@@ -237,8 +249,11 @@ bool CScriptKeyValues::ScriptGetKeyValueBool( const char *pszName )
 
 void CScriptKeyValues::ScriptReleaseKeyValues( )
 {
-	m_pKeyValues->deleteThis();
-	m_pKeyValues = NULL;
+	if ( m_pKeyValues )
+	{
+		m_pKeyValues->deleteThis();
+		m_pKeyValues = NULL;
+	}
 }
 
 
