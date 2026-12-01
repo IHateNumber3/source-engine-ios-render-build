@@ -12,6 +12,8 @@
 
 #define MAX_NUM_TEMPLATES		16
 
+void PrecachePointTemplates();
+
 void ScriptInstallPreSpawnHook();
 bool ScriptPreInstanceSpawn( CScriptScope *pScriptScope, CBaseEntity *pChild, string_t iszKeyValueData );
 void ScriptPostSpawn( CScriptScope *pScriptScope, CBaseEntity **ppEntities, int nEntities );
