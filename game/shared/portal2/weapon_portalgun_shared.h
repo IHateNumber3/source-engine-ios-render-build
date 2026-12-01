@@ -5,8 +5,8 @@
 // $NoKeywords: $
 //=============================================================================//
 
-#ifndef WEAPON_PORTALGUN_SHARED_H
-#define WEAPON_PORTALGUN_SHARED_H
+#ifndef PORTAL2_WEAPON_PORTALGUN_SHARED_H
+#define PORTAL2_WEAPON_PORTALGUN_SHARED_H
 
 #ifdef _WIN32
 #pragma once
@@ -39,4 +39,4 @@ enum
 
 extern ConVar sk_auto_reload_time;
 
-#endif // WEAPON_PORTALGUN_SHARED_H
+#endif // PORTAL2_WEAPON_PORTALGUN_SHARED_H
