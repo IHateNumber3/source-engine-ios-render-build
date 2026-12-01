@@ -789,7 +789,7 @@ CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, 
 			const char *pszEntityScripts = STRING( pEntity->m_iszVScripts );
 			if ( V_strlen( pszEntityScripts ) >= sizeof( szScriptsList ) )
 			{
-				Warning( "VScript: entity script list is too long; skipping reload.\\n" );
+				Warning( "VScript: entity script list is too long; skipping reload.\n" );
 				continue;
 			}
 			Q_strncpy( szScriptsList, pszEntityScripts, sizeof( szScriptsList ) );
