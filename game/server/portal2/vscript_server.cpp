@@ -6,6 +6,7 @@
 
 #include "cbase.h"
 #include "vscript_server.h"
+#include "vscript_server_nut.h"
 #include "vscript/vscript_templates.h"
 #include "util.h"
 #include "icommandline.h"
@@ -478,7 +479,7 @@ bool VScriptServerInit()
 
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
-					//g_pScriptVM->Run( g_Script_vscript_server );
+					g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" );
 				}
 
 				VScriptRunScript( "mapspawn", false );
