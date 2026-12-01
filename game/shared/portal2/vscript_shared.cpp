@@ -177,6 +177,7 @@ bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMiss
 			Log_Warning( LOG_VScript, "Error running script named %s\n", pszScriptName );
 			Assert( bSuccess );
 		}
+		g_pScriptVM->ReleaseScript( hScript );
 	}
 	g_ScriptServerRunScriptDepth--;
 	return bSuccess;
