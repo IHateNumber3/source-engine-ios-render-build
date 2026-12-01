@@ -5,6 +5,10 @@
 // $NoKeywords: $
 //===========================================================================//
 #include "cbase.h"
+#ifdef PORTAL2
+#include "vscript/ivscript.h"
+extern IScriptManager *scriptmanager;
+#endif
 #include <crtmemdebug.h>
 #include "vgui_int.h"
 #include "clientmode.h"
@@ -872,6 +876,13 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 	ConnectTier1Libraries( &appSystemFactory, 1 );
 	ConnectTier2Libraries( &appSystemFactory, 1 );
 	ConnectTier3Libraries( &appSystemFactory, 1 );
+
+#ifdef PORTAL2
+	if ( !CommandLine()->CheckParm( "-noscripting" ) )
+	{
+		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
+	}
+#endif
 
 #ifndef NO_STEAM
 	ClientSteamContext().Activate();
