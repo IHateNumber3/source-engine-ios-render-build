@@ -755,7 +755,13 @@ CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, 
 		if ( pEntity->m_ScriptScope.IsInitialized() && pEntity->m_iszVScripts != NULL_STRING )
 		{
 			char szScriptsList[255];
-			Q_strncpy( szScriptsList, STRING(pEntity->m_iszVScripts), sizeof( szScriptsList ) );
+			const char *pszEntityScripts = STRING( pEntity->m_iszVScripts );
+			if ( V_strlen( pszEntityScripts ) >= sizeof( szScriptsList ) )
+			{
+				Warning( "VScript: entity script list is too long; skipping reload.\\n" );
+				continue;
+			}
+			Q_strncpy( szScriptsList, pszEntityScripts, sizeof( szScriptsList ) );
 			CUtlStringList szScripts;
 			V_SplitString( szScriptsList, " ", szScripts);
 
