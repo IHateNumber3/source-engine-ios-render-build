@@ -509,7 +509,14 @@ HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char
 		return NULL;
 	}
 
-	CBaseAnimating *pBaseEntity = (CBaseAnimating *)pEntity;
+	CBaseAnimating *pBaseEntity = dynamic_cast<CBaseAnimating *>( pEntity );
+	if ( !pBaseEntity )
+	{
+		Warning( "VScript: entity '%s' is not animating and cannot be used by CreateProp.\n", pszEntityName );
+		UTIL_Remove( pEntity );
+		return NULL;
+	}
+
 	pBaseEntity->SetAbsOrigin( vOrigin );
 	pBaseEntity->SetModel( pszModelName );
 	pBaseEntity->SetPlaybackRate( 1.0f );
