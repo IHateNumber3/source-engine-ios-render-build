@@ -563,6 +563,14 @@ static void DoEntFireByInstanceHandle( HSCRIPT hTarget, const char *pszAction, c
 		return;
 	}
 
+	// Match DoEntFire's multiplayer restriction: entity handles must not bypass
+	// the point_servercommand protection.
+	if ( gpGlobals && gpGlobals->maxClients > 1 &&
+		V_stricmp( pTarget->GetClassname(), "point_servercommand" ) == 0 )
+	{
+		return;
+	}
+
 	g_EventQueue.AddEvent( pTarget, action, value, delay, ToEnt(hActivator), ToEnt(hCaller) );
 }
 
