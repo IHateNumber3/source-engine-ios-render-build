@@ -41,9 +41,6 @@ inline HSCRIPT ToHScript( CBaseEntity *pEnt )
 {
 	if ( !pEnt || !g_pScriptVM )
 		return NULL;
-
-	if ( !pEnt )
-		return NULL;
 	return pEnt->GetScriptInstance();
 }
 
@@ -354,6 +351,12 @@ static void SendToConsole( const char *pszCommand )
 	if ( !pszCommand || !*pszCommand )
 		return;
 
+	if ( !engine )
+	{
+		DevWarning( "Cannot execute VScript console command: engine interface is unavailable.\n" );
+		return;
+	}
+
 	CBasePlayer *pPlayer = UTIL_GetListenServerHost();
 	if ( !pPlayer )
 	{
@@ -434,7 +437,7 @@ static void DoEntFire( const char *pszTarget, const char *pszAction, const char 
 	// people complained about users resetting the rcon password if the server briefly turned on cheats like this:
 	//    give point_servercommand
 	//    ent_fire point_servercommand command "rcon_password mynewpassword"
-	if ( gpGlobals->maxClients > 1 && V_stricmp( target, "point_servercommand" ) == 0 )
+	if ( gpGlobals && gpGlobals->maxClients > 1 && V_stricmp( target, "point_servercommand" ) == 0 )
 	{
 		return;
 	}
