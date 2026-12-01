@@ -42,12 +42,16 @@ extern ScriptClassDesc_t * GetScriptDesc( CBaseEntity * );
 //-----------------------------------------------------------------------------
 static float Time()
 {
-	return gpGlobals->curtime;
+	return gpGlobals ? gpGlobals->curtime : 0.0f;
 }
 
 static const char *GetMapName()
 {
-	return engine->GetLevelName();
+	if ( !engine )
+		return "";
+
+	const char *pszLevelName = engine->GetLevelName();
+	return pszLevelName ? pszLevelName : "";
 }
 
 static const char *DoUniqueString( const char *pszBase )
@@ -203,7 +207,7 @@ public:
 
 	virtual void FrameUpdatePostEntityThink() 
 	{ 
-		if ( g_pScriptVM )
+		if ( g_pScriptVM && gpGlobals )
 			g_pScriptVM->Frame( gpGlobals->frametime );
 	}
 
