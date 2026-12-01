@@ -68,6 +68,9 @@ extern ScriptClassDesc_t * GetScriptDesc( CBaseEntity * );
 //-----------------------------------------------------------------------------
 //
 //-----------------------------------------------------------------------------
+// Match the original Portal 2 server VScript debugger switch.
+ConVar script_connect_debugger_on_mapspawn( "script_connect_debugger_on_mapspawn", "0" );
+
 class CScriptEntityIterator
 {
 public:
@@ -535,6 +538,11 @@ bool VScriptServerInit()
 				if ( bBootstrapSucceeded && !VScriptRunScript( "mapspawn", false ) )
 				{
 					Warning( "VScript: failed to execute server mapspawn.nut.\\n" );
+				}
+
+				if ( bBootstrapSucceeded && script_connect_debugger_on_mapspawn.GetBool() )
+				{
+					g_pScriptVM->ConnectDebugger();
 				}
 
 				VMPROF_SHOW( pszScriptLanguage, "virtual machine startup" );
