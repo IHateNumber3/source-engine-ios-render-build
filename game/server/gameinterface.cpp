@@ -7,6 +7,10 @@
 //===========================================================================//
 
 #include "cbase.h"
+#ifdef PORTAL2
+#include "vscript/ivscript.h"
+extern IScriptManager *scriptmanager;
+#endif
 #include "gamestringpool.h"
 #include "mapentities_shared.h"
 #include "game.h"
@@ -572,6 +576,13 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	ConnectTier1Libraries( &appSystemFactory, 1 );
 	ConnectTier2Libraries( &appSystemFactory, 1 );
 	ConnectTier3Libraries( &appSystemFactory, 1 );
+
+#ifdef PORTAL2
+	if ( !CommandLine()->CheckParm( "-noscripting" ) )
+	{
+		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
+	}
+#endif
 
 	// Connected in ConnectTier1Libraries
 	if ( cvar == NULL )
