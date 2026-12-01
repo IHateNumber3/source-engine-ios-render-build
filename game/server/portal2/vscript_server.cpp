@@ -723,7 +723,10 @@ CON_COMMAND( script_reload_code, "Execute a vscript file, replacing existing fun
 		return;
 	}
 
-	VScriptServerReplaceClosures( args[1], NULL, true );
+	if ( !VScriptServerReplaceClosures( args[1], NULL, true ) )
+	{
+		Warning( "VScript: failed to reload script '%s'.\n", args[1] );
+	}
 }
 
 CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, replacing existing functions with the functions in the run scripts" )
@@ -752,13 +755,17 @@ CON_COMMAND( script_reload_entity_code, "Execute all of this entity's VScripts, 
 		if ( pEntity->m_ScriptScope.IsInitialized() && pEntity->m_iszVScripts != NULL_STRING )
 		{
 			char szScriptsList[255];
-			Q_strcpy( szScriptsList, STRING(pEntity->m_iszVScripts) );
+			Q_strncpy( szScriptsList, STRING(pEntity->m_iszVScripts), sizeof( szScriptsList ) );
 			CUtlStringList szScripts;
 			V_SplitString( szScriptsList, " ", szScripts);
 
 			for( int i = 0 ; i < szScripts.Count() ; i++ )
 			{
-				VScriptServerReplaceClosures( szScripts[i], pEntity->m_ScriptScope, true );
+				if ( szScripts[i] && *szScripts[i] &&
+					!VScriptServerReplaceClosures( szScripts[i], pEntity->m_ScriptScope, true ) )
+				{
+					Warning( "VScript: failed to reload entity script '%s'.\n", szScripts[i] );
+				}
 			}
 		}
 	}
@@ -789,7 +796,11 @@ CON_COMMAND( script_reload_think, "Execute an activation script, replacing exist
 	{
 		if ( pEntity->m_ScriptScope.IsInitialized() && pEntity->m_iszScriptThinkFunction != NULL_STRING )
 		{
-			VScriptServerReplaceClosures( STRING(pEntity->m_iszScriptThinkFunction), pEntity->m_ScriptScope, true );
+			if ( !VScriptServerReplaceClosures( STRING(pEntity->m_iszScriptThinkFunction), pEntity->m_ScriptScope, true ) )
+			{
+				Warning( "VScript: failed to reload entity think script '%s'.\n",
+					STRING(pEntity->m_iszScriptThinkFunction) );
+			}
 		}
 	}
 }
