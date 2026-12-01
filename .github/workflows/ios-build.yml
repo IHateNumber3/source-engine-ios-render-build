@@ -156,6 +156,8 @@ jobs:
                               'languages/squirrel/sqdbg/main.cpp',
                               'languages/squirrel/testSqPlus/**',
                               'languages/squirrel/testSqPlus2/**',
+                              'languages/squirrel/sqstdlib/sqstdio.cpp',
+                              'languages/squirrel/sqstdlib/sqstdsystem.cpp',
                           ],
                       ) +
                       bld.path.ant_glob(
@@ -165,7 +167,6 @@ jobs:
                               'languages/python/**',
                               'languages/lua/lua-5.1.4/src/lua.c',
                               'languages/lua/lua-5.1.4/src/luac.c',
-                              'languages/lua/lua-5.1.4/src/print.c',
                           ],
                       )
                   ),
