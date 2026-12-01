@@ -88,6 +88,12 @@ HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 		scriptPath.sprintf( "scripts/vscripts/%s%s", pszScriptName,  pszVMExtension );
 	}
 
+	if ( !filesystem )
+	{
+		Log_Warning( LOG_VScript, "Cannot compile script: filesystem interface is unavailable\n" );
+		return NULL;
+	}
+
 	const char *pBase;
 	CUtlBuffer bufferScript;
 
@@ -111,6 +117,8 @@ HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 
 		if ( !pBase || !*pBase )
 		{
+			if ( bWarnMissing )
+				Log_Warning( LOG_VScript, "Script file is empty (%s)\n", scriptPath.operator const char *() );
 			return NULL;
 		}
 	}
@@ -167,7 +175,7 @@ bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMiss
 		if ( !bSuccess )
 		{
 			Log_Warning( LOG_VScript, "Error running script named %s\n", pszScriptName );
-			Assert( "Error running script" );
+			Assert( bSuccess );
 		}
 	}
 	g_ScriptServerRunScriptDepth--;
@@ -212,7 +220,8 @@ CON_COMMAND( script, "Run the text as a script" )
 
 	if ( *pszScript != '\"' )
 	{
-		g_pScriptVM->Run( pszScript );
+		if ( g_pScriptVM->Run( pszScript ) == SCRIPT_ERROR )
+			Log_Warning( LOG_VScript, "Failed to execute console script command\n" );
 	}
 	else
 	{
@@ -228,7 +237,8 @@ CON_COMMAND( script, "Run the text as a script" )
 			return;
 		}
 		*((char *)pszEndQuote) = 0;
-		g_pScriptVM->Run( pszScript );
+		if ( g_pScriptVM->Run( pszScript ) == SCRIPT_ERROR )
+			Log_Warning( LOG_VScript, "Failed to execute quoted console script command\n" );
 		*((char *)pszEndQuote) = '\"';
 	}
 }
@@ -274,7 +284,10 @@ CON_COMMAND_SHARED( script_help, "Output help for script functions, optionally w
 		pszArg1 = args[1];
 	}
 
-	g_pScriptVM->Run( CFmtStr( "PrintHelp( \"%s\" );", pszArg1 ) );
+	if ( g_pScriptVM->Run( CFmtStr( "PrintHelp( \"%s\" );", pszArg1 ) ) == SCRIPT_ERROR )
+	{
+		Log_Warning( LOG_VScript, "Failed to execute VScript PrintHelp command\n" );
+	}
 }
 
 CON_COMMAND_SHARED( script_dump_all, "Dump the state of the VM to the console" )
