@@ -51,7 +51,7 @@ def build(bld):
 	# Add both roots explicitly so VPC source files resolve the same headers
 	# regardless of the caller's working directory.
 	if bld.env.GAMES == 'portal2':
-		includes += ['../shared/portal', '../shared/portal2']
+		includes += ['../shared/portal2', '../shared/portal']
 
 	libs = [
 		'tier0',
