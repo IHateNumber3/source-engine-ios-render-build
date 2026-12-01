@@ -597,9 +597,9 @@ static float ScriptTraceLine( const Vector &vecStart, const Vector &vecEnd, HSCR
 
 // Persist the order in which community maps have been played. Cave VO scripts
 // use this list to avoid repeating map-completion dialogue.
-static CUtlVector< PublishedFileId_t > g_vecLocalMapPlayOrder;
+CUtlVector< PublishedFileId_t > g_vecLocalMapPlayOrder;
 
-static bool LoadLocalMapPlayOrder( void )
+bool LoadLocalMapPlayOrder( void )
 {
 	if ( !g_pFullFileSystem )
 	{
@@ -635,7 +635,7 @@ static bool LoadLocalMapPlayOrder( void )
 	return true;
 }
 
-static bool SaveLocalMapPlayOrder( void )
+bool SaveLocalMapPlayOrder( void )
 {
 	if ( !g_pFullFileSystem )
 	{
@@ -666,13 +666,13 @@ static bool SaveLocalMapPlayOrder( void )
 	return bSaved;
 }
 
-static int GetLocalMapIndexByPublishedFileID( PublishedFileId_t unFileID )
+int GetLocalMapIndexByPublishedFileID( PublishedFileId_t unFileID )
 {
 	const int nIndex = g_vecLocalMapPlayOrder.Find( unFileID );
 	return nIndex == g_vecLocalMapPlayOrder.InvalidIndex() ? -1 : nIndex;
 }
 
-static bool SetLocalMapPlayed( PublishedFileId_t unFileID )
+bool SetLocalMapPlayed( PublishedFileId_t unFileID )
 {
 	if ( unFileID == 0 || GetLocalMapIndexByPublishedFileID( unFileID ) != -1 )
 	{
