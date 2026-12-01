@@ -5,6 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
+#include "vscript_server.h"
 #include "vscript/vscript_templates.h"
 #include "util.h"
 #include "icommandline.h"
@@ -43,9 +44,6 @@ inline HSCRIPT ToHScript( CBaseEntity *pEnt )
 }
 
 // --- Объявление внешнего менеджера скриптов ---
-class IScriptManager;
-extern IScriptManager *__scriptmanager;
-extern IScriptManager *_scriptmanager;
 extern IScriptManager *scriptmanager;
 
 
@@ -409,7 +407,7 @@ bool VScriptServerInit()
 {
 	VMPROF_START
 
-	if( _scriptmanager != NULL )
+	if( scriptmanager != NULL )
 	{
 		ScriptLanguage_t scriptLanguage = SL_DEFAULT;
 
@@ -438,7 +436,7 @@ bool VScriptServerInit()
 		if( scriptLanguage != SL_NONE )
 		{
 			if ( g_pScriptVM == NULL )
-				g_pScriptVM = _scriptmanager->CreateVM( scriptLanguage );
+				g_pScriptVM = scriptmanager->CreateVM( scriptLanguage );
 
 			if( g_pScriptVM )
 			{
@@ -501,7 +499,7 @@ void VScriptServerTerm()
 	{
 		if( g_pScriptVM )
 		{
-			_scriptmanager->DestroyVM( g_pScriptVM );
+			scriptmanager->DestroyVM( g_pScriptVM );
 			g_pScriptVM = NULL;
 		}
 	}
