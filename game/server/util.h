@@ -231,6 +231,23 @@ CBasePlayer* UTIL_GetLocalPlayer( void );
 // get the local player on a listen server
 CBasePlayer *UTIL_GetListenServerHost( void );
 
+/* Select the appropriate local player for single-player and listen-server VScript calls. */
+inline CBasePlayer *UTIL_GetLocalPlayerOrListenServerHost( void )
+{
+	if ( !gpGlobals )
+		return NULL;
+
+	if ( gpGlobals->maxClients > 1 )
+	{
+		if ( !engine || engine->IsDedicatedServer() )
+			return NULL;
+
+		return UTIL_GetListenServerHost();
+	}
+
+	return UTIL_GetLocalPlayer();
+}
+
 CBasePlayer* UTIL_PlayerByUserId( int userID );
 CBasePlayer* UTIL_PlayerByName( const char *name ); // not case sensitive
 
