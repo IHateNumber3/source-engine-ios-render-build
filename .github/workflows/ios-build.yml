@@ -205,6 +205,16 @@ jobs:
                   'languages/lua/lua-5.1.4/src/print.c',
               ]
 
+              missing_sources = [
+                  path for path in squirrel_cpp + lua_c
+                  if not os.path.isfile(os.path.join(bld.path.abspath(), path))
+              ]
+              if missing_sources:
+                  raise RuntimeError(
+                      'Portal 2 VScript source manifest is incomplete: ' +
+                      ', '.join(missing_sources)
+                  )
+
               bld.shlib(
                   features='c cxx',
                   source=squirrel_cpp + lua_c,
