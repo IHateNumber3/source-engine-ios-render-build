@@ -82,8 +82,18 @@ jobs:
               bld.shlib(
                   features='c cxx',
                   source=(
-                      bld.path.ant_glob('**/*.cpp', excl=['languages/gm/**', 'languages/python/**']) +
-                      bld.path.ant_glob('**/*.c', excl=['languages/gm/**', 'languages/python/**'])
+                      bld.path.ant_glob(
+                          '**/*.cpp',
+                          excl=[
+                              'languages/gm/**',
+                              'languages/python/**',
+                              'languages/squirrel/sqplus/SquirrelBindingsUtilsWin32.cpp',
+                          ],
+                      ) +
+                      bld.path.ant_glob(
+                          '**/*.c',
+                          excl=['languages/gm/**', 'languages/python/**'],
+                      )
                   ),
                   target='vscript',
                   name='vscript',
@@ -102,7 +112,7 @@ jobs:
                       '-Wno-write-strings',
                       '-Wno-invalid-offset',
                   ],
-                  use=['tier0', 'tier1', 'vstdlib'],
+                  use=['tier0', 'tier1', 'vstdlib', 'mathlib'],
                   install_path=bld.env.LIBDIR,
               )
           PY
