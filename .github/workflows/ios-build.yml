@@ -154,6 +154,8 @@ jobs:
                               'languages/squirrel/minimalSqPlus/**',
                               'languages/squirrel/sq/sq.c',
                               'languages/squirrel/sqdbg/main.cpp',
+                              'languages/squirrel/testSqPlus/**',
+                              'languages/squirrel/testSqPlus2/**',
                           ],
                       ) +
                       bld.path.ant_glob(
