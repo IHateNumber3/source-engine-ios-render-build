@@ -13,7 +13,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\portal;.\hl2;.\episodic;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\hl2;$SRCDIR\game\shared\portal2;$SRCDIR\game\shared\portal;.\portal;.\portal2"
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\portal2;$SRCDIR\game\shared\portal;.\hl2;.\episodic;$SRCDIR\game\shared\multiplayer;$SRCDIR\game\shared\hl2;.\portal;.\portal2"
 		$PreprocessorDefinitions		"$BASE;PORTAL;PORTAL2;HL2_DLL;HL2_EPISODIC;USES_SAVERESTORE;VSCRIPT_SUPPORT;SEPARATE_VM"
 	}
 }
@@ -273,14 +273,14 @@ $Project "Server (Portal 2)"
 
 		$Folder	"Portal"
 		{
-			$File	"$SRCDIR\game\shared\portal\achievements_portal.cpp"
+			$File	"$SRCDIR\game\shared\portal2\achievements_portal.cpp"
 			$File	"portal2\cbaseanimatingprojectile.cpp"
 			$File	"portal2\cbaseanimatingprojectile.h"
 			$File	"portal2\env_lightrail_endpoint.cpp"
-			$File	"$SRCDIR\game\shared\portal\env_lightrail_endpoint_shared.h"
+			$File	"$SRCDIR\game\shared\portal2\env_lightrail_endpoint_shared.h"
 			$File	"portal2\env_portal_credits.cpp"
 			$File	"portal2\env_portal_path_track.cpp"
-			$File	"$SRCDIR\game\shared\portal\env_portal_path_track_shared.h"
+			$File	"$SRCDIR\game\shared\portal2\env_portal_path_track_shared.h"
 			$File	"portal2\func_liquidportal.cpp"
 			$File	"portal2\func_liquidportal.h"
 			$File	"portal2\func_noportal_volume.cpp"
