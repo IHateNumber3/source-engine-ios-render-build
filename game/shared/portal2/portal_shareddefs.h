@@ -4,8 +4,8 @@
 //
 //=============================================================================//
 
-#ifndef PORTAL_SHAREDDEFS_H
-#define PORTAL_SHAREDDEFS_H
+#ifndef PORTAL2_SHAREDDEFS_H
+#define PORTAL2_SHAREDDEFS_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -156,4 +156,4 @@ extern char *g_ppszPortalPassThroughMaterials[];
 #define PORTAL_HALF_HEIGHT 54.0f
 #endif
 
-#endif // PORTAL_SHAREDDEFS_H
+#endif // PORTAL2_SHAREDDEFS_H
