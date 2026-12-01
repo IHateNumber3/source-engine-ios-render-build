@@ -52,6 +52,8 @@ static const char *GetMapName()
 
 static const char *DoUniqueString( const char *pszBase )
 {
+	pszBase = pszBase ? pszBase : "";
+
 	static char szBuf[512];
 	szBuf[0] = 0;
 	if ( !g_pScriptVM )
@@ -63,6 +65,13 @@ static const char *DoUniqueString( const char *pszBase )
 
 bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 {
+	if ( !pszScript || !*pszScript )
+	{
+		if ( g_pScriptVM )
+			g_pScriptVM->RaiseException( "DoIncludeScript requires a script name" );
+		return false;
+	}
+
 	if ( !g_pScriptVM )
 		return false;
 
