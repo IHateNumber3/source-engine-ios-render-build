@@ -142,9 +142,9 @@ bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMiss
 	}
 
 	// Prevent infinite recursion in VM
-	if ( g_ScriptServerRunScriptDepth > 16 )
+	if ( g_ScriptServerRunScriptDepth >= 16 )
 	{
-		Log_Warning( LOG_VScript, "IncludeScript stack overflow\n" );
+		Log_Warning( LOG_VScript, "IncludeScript stack overflow (maximum depth: 16)\n" );
 		return false;
 	}
 
