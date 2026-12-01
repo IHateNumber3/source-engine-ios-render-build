@@ -53,7 +53,7 @@ static const char *GetMapName()
 static const char *DoUniqueString( const char *pszBase )
 {
 	static char szBuf[512];
-	szBuf[0] = '0';
+	szBuf[0] = 0;
 	if ( !g_pScriptVM )
 		return szBuf;
 
