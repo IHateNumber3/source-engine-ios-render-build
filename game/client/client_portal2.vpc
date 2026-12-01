@@ -13,7 +13,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	".\hl2;.\hl2\elements;.\portal;.\portal\vgui;$SRCDIR\game\shared\hl2;$SRCDIR\game\shared\Multiplayer;$SRCDIR\gcsdk\steamextra;$SRCDIR\game\shared\portal;$BASE"
+		$AdditionalIncludeDirectories	".\hl2;.\hl2\elements;.\portal;.\portal\vgui;$SRCDIR\game\shared\hl2;$SRCDIR\game\shared\Multiplayer;$SRCDIR\gcsdk\steamextra;$SRCDIR\game\shared\portal;$SRCDIR\game\shared\portal2;.\portal2;$BASE"
 		$PreprocessorDefinitions		"$BASE;PORTAL;PORTAL2;HL2_EPISODIC;HL2_CLIENT_DLL"
 	}
 }
@@ -149,6 +149,8 @@ $Project "Client (Portal2)"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamemovement.cpp"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamerules.cpp"
 			$File	"$SRCDIR\game\shared\portal2\portal_gamerules.h"
+			$File	"$SRCDIR\game\shared\portal2\portal_mp_gamerules.cpp"
+			$File	"$SRCDIR\game\shared\portal2\portal_mp_gamerules.h"
 			$File	"portal2\portal_hud_crosshair.cpp"
 			$File	"portal2\portal_hud_crosshair.h"
 			$File	"$SRCDIR\game\shared\portal2\portal_player_shared.cpp"
