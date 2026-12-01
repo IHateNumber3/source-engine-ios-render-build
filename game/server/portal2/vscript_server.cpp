@@ -758,7 +758,7 @@ public:
 		pRestore->EndBlock();
 	}
 
-\tvoid PostRestore( void )
+	void PostRestore( void )
 	{
 		if ( !g_pScriptVM )
 		{
