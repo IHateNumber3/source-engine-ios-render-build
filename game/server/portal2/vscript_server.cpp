@@ -1044,7 +1044,16 @@ ISaveRestoreBlockHandler *GetVScriptSaveRestoreBlockHandler()
 
 bool CBaseEntityScriptInstanceHelper::ToString( void *p, char *pBuf, int bufSize )	
 {
+	if ( !pBuf || bufSize <= 0 )
+		return false;
+
 	CBaseEntity *pEntity = (CBaseEntity *)p;
+	if ( !pEntity )
+	{
+		V_strncpy( pBuf, "(null entity)", bufSize );
+		return true;
+	}
+
 	if ( pEntity->GetEntityName() != NULL_STRING )
 	{
 		V_snprintf( pBuf, bufSize, "([%d] %s: %s)", pEntity->entindex(), STRING(pEntity->m_iClassname), STRING( pEntity->GetEntityName() ) );
@@ -1058,10 +1067,15 @@ bool CBaseEntityScriptInstanceHelper::ToString( void *p, char *pBuf, int bufSize
 
 void *CBaseEntityScriptInstanceHelper::BindOnRead( HSCRIPT hInstance, void *pOld, const char *pszId )
 {
+	if ( !pszId || !*pszId || !hInstance )
+		return NULL;
+
 	int iEntity = g_VScriptSaveRestoreBlockHandler.m_InstanceMap.Find( pszId );
 	if ( iEntity != g_VScriptSaveRestoreBlockHandler.m_InstanceMap.InvalidIndex() )
 	{
 		CBaseEntity *pEnt = g_VScriptSaveRestoreBlockHandler.m_InstanceMap[iEntity];
+		if ( !pEnt )
+			return NULL;
 		pEnt->m_hScriptInstance = hInstance;
 		return pEnt;
 	}
