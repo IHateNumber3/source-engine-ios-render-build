@@ -340,7 +340,14 @@ bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 
 HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char *pszModelName, int iAnim )
 {
-	CBaseAnimating *pBaseEntity = (CBaseAnimating *)CreateEntityByName( pszEntityName );
+	CBaseEntity *pEntity = CreateEntityByName( pszEntityName );
+	if ( !pEntity )
+	{
+		Warning( "VScript: CreateProp could not create entity '%s'.\\n", pszEntityName ? pszEntityName : "(null)" );
+		return NULL;
+	}
+
+	CBaseAnimating *pBaseEntity = (CBaseAnimating *)pEntity;
 	pBaseEntity->SetAbsOrigin( vOrigin );
 	pBaseEntity->SetModel( pszModelName );
 	pBaseEntity->SetPlaybackRate( 1.0f );
@@ -414,21 +421,13 @@ bool VScriptServerInit()
 		char const *pszScriptLanguage = "default";
 		if ( CommandLine()->CheckParm( "-scriptlang", &pszScriptLanguage ) )
 		{
-			if( !Q_stricmp(pszScriptLanguage, "gamemonkey") )
-			{
-				scriptLanguage = SL_GAMEMONKEY;
-			}
-			else if( !Q_stricmp(pszScriptLanguage, "squirrel") )
+			if( !Q_stricmp(pszScriptLanguage, "squirrel") )
 			{
 				scriptLanguage = SL_SQUIRREL;
 			}
-			else if( !Q_stricmp(pszScriptLanguage, "python") )
-			{
-				scriptLanguage = SL_PYTHON;
-			}
 			else
 			{
-				DevWarning("-server_script does not recognize a language named '%s'. virtual machine did NOT start.\n", pszScriptLanguage );
+				DevWarning("-server_script '%s' is not available in this iOS VScript build; use 'squirrel'. virtual machine did NOT start.\\n", pszScriptLanguage );
 				scriptLanguage = SL_NONE;
 			}
 
@@ -495,13 +494,13 @@ bool VScriptServerInit()
 
 void VScriptServerTerm()
 {
-	if( g_pScriptVM != NULL )
+	if ( g_pScriptVM )
 	{
-		if( g_pScriptVM )
+		if ( scriptmanager )
 		{
 			scriptmanager->DestroyVM( g_pScriptVM );
-			g_pScriptVM = NULL;
 		}
+		g_pScriptVM = NULL;
 	}
 }
 
