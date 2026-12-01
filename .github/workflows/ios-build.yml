@@ -85,6 +85,7 @@ jobs:
           test -s game/client/portal2/vscript_client.nut
           test -s game/server/portal2/vscript_server_nut.h
           test -s game/server/spawn_helper_nut.h
+          grep -F "g_Script_spawn_helper" game/server/spawn_helper_nut.h
           test -s game/client/portal2/vscript_client_nut.h
           rm -rf temp_leak
 
