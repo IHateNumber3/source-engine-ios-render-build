@@ -158,7 +158,13 @@ jobs:
                       ) +
                       bld.path.ant_glob(
                           '**/*.c',
-                          excl=['languages/gm/**', 'languages/python/**'],
+                          excl=[
+                              'languages/gm/**',
+                              'languages/python/**',
+                              'languages/lua/lua-5.1.4/src/lua.c',
+                              'languages/lua/lua-5.1.4/src/luac.c',
+                              'languages/lua/lua-5.1.4/src/print.c',
+                          ],
                       )
                   ),
                   target='vscript',
