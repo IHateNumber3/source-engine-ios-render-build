@@ -530,14 +530,14 @@ bool VScriptServerInit()
 				{
 					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" ) == SCRIPT_ERROR )
 					{
-						Warning( "VScript: failed to initialize vscript_server.nut; skipping mapspawn.\\n" );
+						Warning( "VScript: failed to initialize vscript_server.nut; skipping mapspawn.\n" );
 						bBootstrapSucceeded = false;
 					}
 				}
 
 				if ( bBootstrapSucceeded && !VScriptRunScript( "mapspawn", false ) )
 				{
-					Warning( "VScript: failed to execute server mapspawn.nut.\\n" );
+					Warning( "VScript: failed to execute server mapspawn.nut.\n" );
 				}
 
 				if ( bBootstrapSucceeded && script_connect_debugger_on_mapspawn.GetBool() )
