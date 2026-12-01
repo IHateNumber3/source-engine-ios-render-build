@@ -82,8 +82,14 @@ jobs:
           test -s vscript/languages/squirrel/vsquirrel/vsquirrel.cpp
           test -s vscript/languages/squirrel/vsquirrel/init.nut
           test -s vscript/languages/squirrel/sqplus/SqPlus.cpp
+          test -s vscript/languages/squirrel/sqplus/SquirrelObject.cpp
+          test -s vscript/languages/squirrel/sqplus/SquirrelVM.cpp
+          test -s vscript/languages/squirrel/squirrel/sqapi.cpp
+          test -s vscript/languages/squirrel/sqdbg/sqrdbg.cpp
           test -s vscript/languages/lua/vlua/vlua.cpp
           test -s vscript/languages/lua/lua-5.1.4/src/lapi.c
+          test -s vscript/languages/lua/lua-5.1.4/src/lauxlib.c
+          test -s vscript/languages/lua/lua-5.1.4/src/lvm.c
 
           cat > vscript/wscript <<'PY'
           #! /usr/bin/env python
@@ -148,6 +154,7 @@ jobs:
                   defines=['VSCRIPT_DLL_EXPORT', 'LUA_MOD_CASE_INSENSITIVE'],
                   cxxflags=[
                       '-std=c++11',
+                      '-fexceptions',
                       '-Wno-write-strings',
                       '-Wno-invalid-offset',
                   ],
