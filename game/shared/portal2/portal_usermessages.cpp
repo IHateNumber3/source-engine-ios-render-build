@@ -46,6 +46,7 @@ void RegisterUserMessages()
 	usermessages->Register( "CreditsPortalMsg", 1 );
 	usermessages->Register( "LogoTimeMsg", 4 );
 	usermessages->Register( "AchievementEvent", -1 );
+	usermessages->Register( "SetMixLayerTriggerFactor", -1 );
 
 
 	//new stuff for portal
