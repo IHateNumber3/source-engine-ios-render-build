@@ -168,6 +168,9 @@ END_SCRIPTDESC();
 
 HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 {
+	if ( !pszName || !*pszName )
+		return NULL;
+
 	if ( !m_pKeyValues || !g_pScriptVM )
 		return NULL;
 
@@ -210,6 +213,9 @@ HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 
 int CScriptKeyValues::ScriptGetKeyValueInt( const char *pszName )
 {
+	if ( !pszName || !*pszName )
+		return 0;
+
 	if ( !m_pKeyValues )
 		return 0;
 
@@ -219,6 +225,9 @@ int CScriptKeyValues::ScriptGetKeyValueInt( const char *pszName )
 
 float CScriptKeyValues::ScriptGetKeyValueFloat( const char *pszName )
 {
+	if ( !pszName || !*pszName )
+		return 0.0f;
+
 	if ( !m_pKeyValues )
 		return 0.0f;
 
@@ -228,6 +237,9 @@ float CScriptKeyValues::ScriptGetKeyValueFloat( const char *pszName )
 
 const char *CScriptKeyValues::ScriptGetKeyValueString( const char *pszName )
 {
+	if ( !pszName || !*pszName )
+		return "";
+
 	if ( !m_pKeyValues )
 		return "";
 
@@ -237,12 +249,24 @@ const char *CScriptKeyValues::ScriptGetKeyValueString( const char *pszName )
 
 bool CScriptKeyValues::ScriptIsKeyValueEmpty( const char *pszName )
 {
+	if ( !m_pKeyValues )
+		return true;
+
+	if ( !pszName || !*pszName )
+		return true;
+
 	bool b = m_pKeyValues->IsEmpty( pszName );
 	return b;
 }
 
 bool CScriptKeyValues::ScriptGetKeyValueBool( const char *pszName )
 {
+	if ( !m_pKeyValues )
+		return false;
+
+	if ( !pszName || !*pszName )
+		return false;
+
 	bool b = m_pKeyValues->GetBool( pszName );
 	return b;
 }
