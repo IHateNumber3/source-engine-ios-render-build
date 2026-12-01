@@ -285,7 +285,16 @@ CON_COMMAND_SHARED( script_help, "Output help for script functions, optionally w
 		pszArg1 = args[1];
 	}
 
-	if ( g_pScriptVM->Run( CFmtStr( "PrintHelp( \"%s\" );", pszArg1 ) ) == SCRIPT_ERROR )
+	HSCRIPT hPrintHelp = g_pScriptVM->LookupFunction( "PrintHelp" );
+	if ( !hPrintHelp )
+	{
+		Log_Warning( LOG_VScript, "VScript PrintHelp function is unavailable\n" );
+		return;
+	}
+
+	const ScriptStatus_t status = g_pScriptVM->Call( hPrintHelp, NULL, true, NULL, pszArg1 );
+	g_pScriptVM->ReleaseFunction( hPrintHelp );
+	if ( status == SCRIPT_ERROR )
 	{
 		Log_Warning( LOG_VScript, "Failed to execute VScript PrintHelp command\n" );
 	}
