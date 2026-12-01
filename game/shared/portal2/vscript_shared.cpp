@@ -45,7 +45,12 @@ DEFINE_LOGGING_CHANNEL_NO_TAGS( LOG_VScript, "VScript", LCF_CONSOLE_ONLY, LS_WAR
 HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 {
 	if ( !g_pScriptVM )
+		return NULL;
+
+	if ( !pszScriptName || !*pszScriptName )
 	{
+		if ( bWarnMissing )
+			Log_Warning( LOG_VScript, "Cannot compile script: invalid script name\n" );
 		return NULL;
 	}
 
@@ -58,7 +63,14 @@ HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 		".py",  // SL_PYTHON
 	};
 
-	const char *pszVMExtension = pszExtensions[g_pScriptVM->GetLanguage()];
+	const int nLanguage = (int)g_pScriptVM->GetLanguage();
+	if ( nLanguage <= 0 || nLanguage >= ARRAYSIZE( pszExtensions ) )
+	{
+		Log_Warning( LOG_VScript, "Cannot compile script: unsupported VM language (%d)\n", nLanguage );
+		return NULL;
+	}
+
+	const char *pszVMExtension = pszExtensions[nLanguage];
 	const char *pszIncomingExtension = V_strrchr( pszScriptName , '.' );
 	if ( pszIncomingExtension && V_strcmp( pszIncomingExtension, pszVMExtension ) != 0 )
 	{
@@ -90,8 +102,9 @@ HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 
 		if( !bResult )
 		{
-			Log_Warning( LOG_VScript, "Script not found (%s) \n", scriptPath.operator const char *() );
-			Assert( "Error running script" );
+			if ( bWarnMissing )
+				Log_Warning( LOG_VScript, "Script not found (%s)\n", scriptPath.operator const char *() );
+			return NULL;
 		}
 
 		pBase = (const char *) bufferScript.Base();
@@ -106,10 +119,9 @@ HSCRIPT VScriptCompileScript( const char *pszScriptName, bool bWarnMissing )
 	const char *pszFilename = V_strrchr( scriptPath, '/' );
 	pszFilename++;
 	HSCRIPT hScript = g_pScriptVM->CompileScript( pBase, pszFilename );
-	if ( !hScript )
+	if ( !hScript && bWarnMissing )
 	{
-		Log_Warning( LOG_VScript, "FAILED to compile and execute script file named %s\n", scriptPath.operator const char *() );
-		Assert( "Error running script" );
+		Log_Warning( LOG_VScript, "FAILED to compile script file named %s\n", scriptPath.operator const char *() );
 	}
 	return hScript;
 }
