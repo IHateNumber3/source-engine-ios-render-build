@@ -41,8 +41,8 @@ jobs:
           echo "===> Portal series detected. Injecting VScript..."
           mkdir temp_leak
           git -C temp_leak init
-          git -C temp_leak remote add origin https://github.com/perilouswithadollarsign/cstrike15_src.git
-          git -C temp_leak fetch --depth 1 origin f82112a2388b841d72cb62ca48ab1846dfcc11c8
+          git -C temp_leak remote add origin https://github.com/3kh0/portal-2.git
+          git -C temp_leak fetch --depth 1 origin cbd804efac775f8b8a2d64b8b4d8960a3a8712bb
           git -C temp_leak checkout --detach FETCH_HEAD
           cp -r temp_leak/vscript ./
           rm -rf temp_leak
