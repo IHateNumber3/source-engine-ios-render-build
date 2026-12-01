@@ -669,9 +669,12 @@ bool VScriptServerInit()
                 }
 
 
-				g_pScriptVM->RegisterInstance( &g_ScriptEntityIterator, "Entities" );
-
 				bool bBootstrapSucceeded = true;
+				if ( !g_pScriptVM->RegisterInstance( &g_ScriptEntityIterator, "Entities" ) )
+				{
+					Warning( "VScript: failed to register the global Entities iterator; skipping mapspawn.\n" );
+					bBootstrapSucceeded = false;
+				}
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
 					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_server, "vscript_server.nut" ) == SCRIPT_ERROR )
