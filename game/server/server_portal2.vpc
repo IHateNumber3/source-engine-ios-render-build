@@ -7,7 +7,7 @@
 $Macro SRCDIR		"..\.."
 $Macro GAMENAME 	"portal2"
 
-$Include "$SRCDIR\game\server\server_base.vpc"
+$Include "$SRCDIR\game\server\server_portal_base.vpc"
 
 $Configuration
 {
