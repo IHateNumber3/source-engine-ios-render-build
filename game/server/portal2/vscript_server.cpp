@@ -357,7 +357,7 @@ static void SendToConsole( const char *pszCommand )
 		return;
 	}
 
-	CBasePlayer *pPlayer = UTIL_GetListenServerHost();
+	CBasePlayer *pPlayer = UTIL_GetLocalPlayerOrListenServerHost();
 	if ( !pPlayer )
 	{
 		DevMsg ("Cannot execute \"%s\", no player\n", pszCommand );
