@@ -81,7 +81,10 @@ jobs:
 
               bld.shlib(
                   features='c cxx',
-                  source=bld.path.ant_glob('**/*.cpp', excl=['languages/gm/**', 'languages/python/**']),
+                  source=(
+                      bld.path.ant_glob('**/*.cpp', excl=['languages/gm/**', 'languages/python/**']) +
+                      bld.path.ant_glob('**/*.c', excl=['languages/gm/**', 'languages/python/**'])
+                  ),
                   target='vscript',
                   name='vscript',
                   includes=[
@@ -89,6 +92,7 @@ jobs:
                       'languages',
                       'languages/squirrel/include',
                       'languages/squirrel/sqplus',
+                      'languages/lua/lua-5.1.4/src',
                       '../public',
                       '../common',
                   ],
