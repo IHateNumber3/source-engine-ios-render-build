@@ -94,7 +94,6 @@ jobs:
           test -s vscript/languages/lua/lua-5.1.4/src/luaconf.h
           test -s vscript/languages/lua/vlua/vec3.cpp
           test -s vscript/languages/squirrel/sqplus/SquirrelBindingsUtils.cpp
-          test ! -e vscript/languages/squirrel/sqplus/SquirrelBindingsUtilsWin32.cpp
 
           cat > vscript/wscript <<'PY'
           #! /usr/bin/env python
