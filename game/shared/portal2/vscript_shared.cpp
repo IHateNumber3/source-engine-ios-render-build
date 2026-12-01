@@ -175,7 +175,7 @@ bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMiss
 		if ( !bSuccess )
 		{
 			Log_Warning( LOG_VScript, "Error running script named %s\n", pszScriptName );
-			Assert( bSuccess );
+			// Runtime script errors are recoverable; keep debug builds running.
 		}
 		g_pScriptVM->ReleaseScript( hScript );
 	}
