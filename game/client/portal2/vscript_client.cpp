@@ -19,7 +19,7 @@
 //#include "vscript_client_nut.h"
 #endif
 
-IScriptManager *scriptmanager = NULL;
+extern IScriptManager *scriptmanager;
 extern ScriptClassDesc_t * GetScriptDesc( CBaseEntity * );
 
 // #define VMPROFILE 1
