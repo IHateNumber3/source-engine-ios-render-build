@@ -580,16 +580,19 @@ bool VScriptServerReplaceClosures( const char *pszScriptName, HSCRIPT hScope, bo
 	{
 		return false;
 	}
-	HSCRIPT hNewScript =  VScriptCompileScript( pszScriptName, bWarnMissing );
+
+	HSCRIPT hNewScript = VScriptCompileScript( pszScriptName, bWarnMissing );
 	if ( !hNewScript )
 	{
+		g_pScriptVM->ReleaseFunction( hReplaceClosuresFunc );
 		return false;
 	}
 
-	g_pScriptVM->Call( hReplaceClosuresFunc, NULL, true, NULL, hNewScript, hScope );
-	return true;
+	const ScriptStatus_t status = g_pScriptVM->Call( hReplaceClosuresFunc, NULL, true, NULL, hNewScript, hScope );
+	g_pScriptVM->ReleaseScript( hNewScript );
+	g_pScriptVM->ReleaseFunction( hReplaceClosuresFunc );
+	return status != SCRIPT_ERROR;
 }
-
 CON_COMMAND( script_reload_code, "Execute a vscript file, replacing existing functions with the functions in the run script" )
 {
 	if ( !*args[1] )
