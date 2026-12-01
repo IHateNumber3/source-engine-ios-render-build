@@ -149,6 +149,10 @@ jobs:
                               'languages/gm/**',
                               'languages/python/**',
                               'languages/squirrel/sqplus/SquirrelBindingsUtilsWin32.cpp',
+                              'languages/squirrel/DXSquirrel/**',
+                              'languages/squirrel/minimalSqPlus/**',
+                              'languages/squirrel/sq/sq.c',
+                              'languages/squirrel/sqdbg/main.cpp',
                           ],
                       ) +
                       bld.path.ant_glob(
