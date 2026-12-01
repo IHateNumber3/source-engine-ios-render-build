@@ -31,7 +31,9 @@
 #include "tier0/dbg.h"
 #include "iregistry.h"
 #include "appframework/IAppSystem.h"
+#ifdef VSCRIPT_SUPPORT
 #include "vscript/ivscript.h"
+#endif
 #include "appframework/AppFramework.h"
 #include <vgui/VGUI.h>
 #include <vgui/ISurface.h>
@@ -711,7 +713,9 @@ bool CSourceAppSystemGroup::Create()
 		{ "datacache" DLL_EXT_STRING,		MDLCACHE_INTERFACE_VERSION },
 		{ "datacache" DLL_EXT_STRING,		STUDIO_DATA_CACHE_INTERFACE_VERSION },
 		{ "studiorender" DLL_EXT_STRING,	STUDIO_RENDER_INTERFACE_VERSION },
+#ifdef VSCRIPT_SUPPORT
 		{ "vscript" DLL_EXT_STRING,		VSCRIPT_INTERFACE_VERSION },
+#endif
 		{ "vphysics" DLL_EXT_STRING,		VPHYSICS_INTERFACE_VERSION },
 		{ "video_services" DLL_EXT_STRING,  VIDEO_SERVICES_INTERFACE_VERSION },
   
