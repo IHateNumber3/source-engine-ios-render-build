@@ -45,6 +45,10 @@ jobs:
           git -C temp_leak fetch --depth 1 origin cbd804efac775f8b8a2d64b8b4d8960a3a8712bb
           git -C temp_leak checkout --detach FETCH_HEAD
           cp -r temp_leak/vscript ./
+          # Keep the server-side Entity Maker helper from the pinned Portal 2 source.
+          test -s game/server/spawn_helper.nut
+          cmp temp_leak/game/server/spawn_helper.nut game/server/spawn_helper.nut
+          grep -F '"spawn_helper.nut"' game/server/server_base.vpc
 
           # Restore the original Portal 2 client/server Squirrel bootstrap scripts.
           # Valve's VPC generated these byte-array headers from the .nut files.
