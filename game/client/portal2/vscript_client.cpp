@@ -77,21 +77,13 @@ bool VScriptClientInit()
 		char const *pszScriptLanguage = "default";
 		if ( CommandLine()->CheckParm( "-scriptlang", &pszScriptLanguage ) )
 		{
-			if( !Q_stricmp(pszScriptLanguage, "gamemonkey") )
-			{
-				scriptLanguage = SL_GAMEMONKEY;
-			}
-			else if( !Q_stricmp(pszScriptLanguage, "squirrel") )
+			if( !Q_stricmp(pszScriptLanguage, "squirrel") )
 			{
 				scriptLanguage = SL_SQUIRREL;
 			}
-			else if( !Q_stricmp(pszScriptLanguage, "python") )
-			{
-				scriptLanguage = SL_PYTHON;
-			}
 			else
 			{
-				DevWarning("-scriptlang does not recognize a language named '%s'. virtual machine did NOT start.\n", pszScriptLanguage );
+				DevWarning("-scriptlang '%s' is not available in this iOS VScript build; use 'squirrel'. virtual machine did NOT start.\\n", pszScriptLanguage );
 				scriptLanguage = SL_NONE;
 			}
 
@@ -138,13 +130,13 @@ bool VScriptClientInit()
 
 void VScriptClientTerm()
 {
-	if( g_pScriptVM != NULL )
+	if ( g_pScriptVM )
 	{
-		if( g_pScriptVM )
+		if ( scriptmanager )
 		{
 			scriptmanager->DestroyVM( g_pScriptVM );
-			g_pScriptVM = NULL;
 		}
+		g_pScriptVM = NULL;
 	}
 }
 
