@@ -7,7 +7,7 @@
 #include "cbase.h"
 #ifdef PORTAL2
 #include "vscript/ivscript.h"
-extern IScriptManager *scriptmanager;
+IScriptManager *scriptmanager = NULL;
 #endif
 #include <crtmemdebug.h>
 #include "vgui_int.h"
@@ -877,12 +877,6 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 	ConnectTier2Libraries( &appSystemFactory, 1 );
 	ConnectTier3Libraries( &appSystemFactory, 1 );
 
-#ifdef PORTAL2
-	if ( !CommandLine()->CheckParm( "-noscripting" ) )
-	{
-		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
-	}
-#endif
 
 #ifndef NO_STEAM
 	ClientSteamContext().Activate();
@@ -938,6 +932,12 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 		return false;
 	if ( IsX360() && (matchmaking = (IMatchmaking *)appSystemFactory( VENGINE_MATCHMAKING_VERSION, NULL )) == NULL )
 		return false;
+#ifdef PORTAL2
+	if ( !CommandLine()->CheckParm( "-noscripting" ) )
+	{
+		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
+	}
+#endif
 #ifndef _XBOX
 	if ( ( gamestatsuploader = (IUploadGameStats *)appSystemFactory( INTERFACEVERSION_UPLOADGAMESTATS, NULL )) == NULL )
 		return false;
