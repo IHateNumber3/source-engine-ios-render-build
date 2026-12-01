@@ -976,6 +976,9 @@ public:
 		for ( int i = m_InstanceMap.FirstInorder(); i != m_InstanceMap.InvalidIndex(); i = m_InstanceMap.NextInorder( i ) )
 		{
 			CBaseEntity *pEnt = m_InstanceMap[i];
+			if ( !pEnt )
+				continue;
+
 			if ( pEnt->m_hScriptInstance )
 			{
 				ScriptVariant_t variant;
