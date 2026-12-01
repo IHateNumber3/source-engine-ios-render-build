@@ -50,6 +50,8 @@ jobs:
           #! /usr/bin/env python
           # encoding: utf-8
 
+          import os
+
           def options(conf):
               pass
 
@@ -70,12 +72,12 @@ jobs:
               with open(init_path, 'rb') as source_file:
                   init_data = source_file.read()
               with open(header_path, 'w') as header_file:
-                  header_file.write('static unsigned char g_Script_init[] = {\\n    ')
+                  header_file.write('static unsigned char g_Script_init[] = {\n    ')
                   for index, byte in enumerate(init_data):
                       header_file.write('0x%02x,' % byte)
                       if index % 20 == 19:
-                          header_file.write('\\n    ')
-                  header_file.write('0x00\\n};\\n')
+                          header_file.write('\n    ')
+                  header_file.write('0x00\n};\n')
 
               bld.shlib(
                   features='c cxx',
