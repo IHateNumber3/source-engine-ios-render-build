@@ -129,7 +129,10 @@ bool VScriptClientInit()
 					}
 				}
 
-				VScriptRunScript( "mapspawn", false );
+				if ( !VScriptRunScript( "mapspawn", false ) )
+				{
+					Warning( "VScript: failed to execute client mapspawn.nut.\n" );
+				}
 
 				VMPROF_SHOW( pszScriptLanguage, "virtual machine startup" );
 
