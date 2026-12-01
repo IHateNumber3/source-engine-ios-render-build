@@ -47,6 +47,12 @@ def build(bld):
 		'../shared'
 	]
 
+	# Portal 2 keeps its shared gameplay interfaces in dedicated directories.
+	# Add both roots explicitly so VPC source files resolve the same headers
+	# regardless of the caller's working directory.
+	if bld.env.GAMES == 'portal2':
+		includes += ['../shared/portal', '../shared/portal2']
+
 	libs = [
 		'tier0',
 		'particles',
