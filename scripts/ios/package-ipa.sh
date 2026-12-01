@@ -110,6 +110,15 @@ if [ ! -f "$APP_DIR/hl2_launcher" ]; then
 	exit 1
 fi
 
+if [ "$GAME" = "portal" ] || [ "$GAME" = "portal2" ]; then
+	if [ ! -f "$APP_DIR/libvscript.dylib" ]; then
+		echo "error: VScript module was not installed at $APP_DIR/libvscript.dylib" >&2
+		echo "VScript must be built as a shared library because launcher loads it through AppSystemInfo_t." >&2
+		ls -la "$APP_DIR" >&2
+		exit 1
+	fi
+fi
+
 echo "=== Fixing up internal dylib-to-dylib install names ==="
 # This wscript never loads waf's c_osx tool (which normally auto-generates relocatable
 # @rpath install names for shared libraries on Apple platforms), so every dylib waf
