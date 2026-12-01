@@ -209,6 +209,11 @@ HSCRIPT CScriptKeyValues::ScriptFindKey( const char *pszName )
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
+	if ( !hScriptInstance )
+	{
+		delete pScriptKey;
+		return NULL;
+	}
 	return hScriptInstance;
 }
 
@@ -225,6 +230,11 @@ HSCRIPT CScriptKeyValues::ScriptGetFirstSubKey( void )
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
+	if ( !hScriptInstance )
+	{
+		delete pScriptKey;
+		return NULL;
+	}
 	return hScriptInstance;
 }
 
@@ -241,6 +251,11 @@ HSCRIPT CScriptKeyValues::ScriptGetNextKey( void )
 
 	// UNDONE: who calls ReleaseInstance on this??
 	HSCRIPT hScriptInstance = g_pScriptVM->RegisterInstance( pScriptKey );
+	if ( !hScriptInstance )
+	{
+		delete pScriptKey;
+		return NULL;
+	}
 	return hScriptInstance;
 }
 
