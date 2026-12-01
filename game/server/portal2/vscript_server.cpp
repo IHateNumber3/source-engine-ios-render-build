@@ -343,7 +343,7 @@ HSCRIPT CreateProp( const char *pszEntityName, const Vector &vOrigin, const char
 	CBaseEntity *pEntity = CreateEntityByName( pszEntityName );
 	if ( !pEntity )
 	{
-		Warning( "VScript: CreateProp could not create entity '%s'.\\n", pszEntityName ? pszEntityName : "(null)" );
+		Warning( "VScript: CreateProp could not create entity '%s'.\n", pszEntityName ? pszEntityName : "(null)" );
 		return NULL;
 	}
 
@@ -459,6 +459,9 @@ bool VScriptServerInit()
 				ScriptRegisterFunction( g_pScriptVM, CreateProp, "Create a physics prop" );
 
 				
+				// Register entity script descriptors before game-specific functions and mapspawn.
+				g_pScriptVM->RegisterAllClasses();
+
 				if ( PortalGameRules() )
                 {
                     static_cast<CPortalGameRules*>(PortalGameRules())->RegisterScriptFunctions();
