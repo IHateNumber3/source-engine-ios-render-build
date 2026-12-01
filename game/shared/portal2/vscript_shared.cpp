@@ -162,7 +162,7 @@ bool VScriptRunScript( const char *pszScriptName, HSCRIPT hScope, bool bWarnMiss
 	if ( hScript )
 	{
 #ifdef GAME_DLL
-		if ( gpGlobals->maxClients == 1 )
+		if ( gpGlobals && gpGlobals->maxClients == 1 )
 		{
 			CBaseEntity *pPlayer = UTIL_GetLocalPlayer();
 			if ( pPlayer )
