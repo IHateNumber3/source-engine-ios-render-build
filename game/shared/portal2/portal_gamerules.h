@@ -4,8 +4,8 @@
 //
 //=============================================================================//
 
-#ifndef PORTAL_GAMERULES_H
-#define PORTAL_GAMERULES_H
+#ifndef PORTAL2_GAMERULES_H
+#define PORTAL2_GAMERULES_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -79,4 +79,4 @@ inline CPortalGameRules* PortalGameRules()
 	return dynamic_cast<CPortalGameRules*>(g_pGameRules);
 }
 
-#endif // PORTAL_GAMERULES_H
+#endif // PORTAL2_GAMERULES_H
