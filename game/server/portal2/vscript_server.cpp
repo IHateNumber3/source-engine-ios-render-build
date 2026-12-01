@@ -299,13 +299,13 @@ static void DoRecordAchievementEvent( const char *pszAchievementname, int iPlaye
 {
 	if ( !pszAchievementname || !*pszAchievementname )
 	{
-		DevWarning( "DoRecordAchievementEvent called without an achievement or stat name!\\n" );
+		DevWarning( "DoRecordAchievementEvent called without an achievement or stat name!\n" );
 		return;
 	}
 
 	if ( iPlayerIndex < 0 )
 	{
-		DevWarning( "DoRecordAchievementEvent called with invalid player index (%s, %d)!\\n", pszAchievementname, iPlayerIndex );
+		DevWarning( "DoRecordAchievementEvent called with invalid player index (%s, %d)!\n", pszAchievementname, iPlayerIndex );
 		return;
 	}
 
@@ -315,7 +315,7 @@ static void DoRecordAchievementEvent( const char *pszAchievementname, int iPlaye
 		pPlayer = UTIL_PlayerByIndex( iPlayerIndex );
 		if ( !pPlayer )
 		{
-			DevWarning( "DoRecordAchievementEvent called with a player index that does not resolve to a player (%s, %d)!\\n", pszAchievementname, iPlayerIndex );
+			DevWarning( "DoRecordAchievementEvent called with a player index that does not resolve to a player (%s, %d)!\n", pszAchievementname, iPlayerIndex );
 			return;
 		}
 	}
@@ -327,7 +327,7 @@ static void DoRecordAchievementEvent( const char *pszAchievementname, int iPlaye
 static const char *DoUniqueString( const char *pszBase )
 {
 	static char szBuf[512];
-	szBuf[0] = ' ';
+	szBuf[0] = '0';
 	if ( !g_pScriptVM )
 		return szBuf;
 
