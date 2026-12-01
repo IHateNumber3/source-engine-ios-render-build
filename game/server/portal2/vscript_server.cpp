@@ -411,7 +411,7 @@ bool VScriptServerInit()
 	{
 		ScriptLanguage_t scriptLanguage = SL_DEFAULT;
 
-		char const *pszScriptLanguage;
+		char const *pszScriptLanguage = "default";
 		if ( CommandLine()->CheckParm( "-scriptlang", &pszScriptLanguage ) )
 		{
 			if( !Q_stricmp(pszScriptLanguage, "gamemonkey") )
