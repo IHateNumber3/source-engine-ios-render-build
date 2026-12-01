@@ -593,6 +593,7 @@ $Project
 		$File	"soundscape.h"
 		$File	"soundscape_system.cpp"
 		$File	"spark.h"
+		$File	"spawn_helper.nut"
 		$File	"spotlightend.cpp"
 		$File	"spotlightend.h"
 		$File	"$SRCDIR\game\shared\Sprite.cpp"
