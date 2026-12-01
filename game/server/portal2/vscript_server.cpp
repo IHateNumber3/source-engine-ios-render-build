@@ -715,34 +715,48 @@ public:
 		{
 			return;
 		}
-		CBaseEntity *pEnt = gEntList.FirstEnt();
-		while ( pEnt )
+		if ( g_pScriptVM )
 		{
-			if ( pEnt->m_iszScriptId != NULL_STRING )
+			CBaseEntity *pEnt = gEntList.FirstEnt();
+			while ( pEnt )
 			{
-				g_pScriptVM->RegisterClass( pEnt->GetScriptDesc() );
-				m_InstanceMap.Insert( STRING( pEnt->m_iszScriptId ), pEnt );
+				if ( pEnt->m_iszScriptId != NULL_STRING )
+				{
+					g_pScriptVM->RegisterClass( pEnt->GetScriptDesc() );
+					m_InstanceMap.Insert( STRING( pEnt->m_iszScriptId ), pEnt );
+				}
+				pEnt = gEntList.NextEnt( pEnt );
 			}
-			pEnt = gEntList.NextEnt( pEnt );
 		}
 
 		pRestore->StartBlock();
-		if ( pRestore->ReadInt() && pRestore->ReadInt() == g_pScriptVM->GetLanguage() )
+		const bool bSavedVM = ( pRestore->ReadInt() != 0 );
+		if ( bSavedVM )
 		{
-			int nBytes = pRestore->ReadInt();
+			const int nSavedLanguage = pRestore->ReadInt();
+			const int nBytes = pRestore->ReadInt();
 			if ( nBytes > 0 )
 			{
 				CUtlBuffer buffer;
 				buffer.EnsureCapacity( nBytes );
 				pRestore->ReadData( (char *)buffer.AccessForDirectRead( nBytes ), nBytes, 0 );
-				g_pScriptVM->ReadState( &buffer );
+				if ( g_pScriptVM && nSavedLanguage == g_pScriptVM->GetLanguage() )
+				{
+					g_pScriptVM->ReadState( &buffer );
+				}
 			}
 		}
 		pRestore->EndBlock();
 	}
 
-	void PostRestore( void )
+\tvoid PostRestore( void )
 	{
+		if ( !g_pScriptVM )
+		{
+			m_InstanceMap.Purge();
+			return;
+		}
+
 		for ( int i = m_InstanceMap.FirstInorder(); i != m_InstanceMap.InvalidIndex(); i = m_InstanceMap.NextInorder( i ) )
 		{
 			CBaseEntity *pEnt = m_InstanceMap[i];
