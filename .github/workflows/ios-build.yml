@@ -42,7 +42,40 @@ jobs:
           GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/perilouswithadollarsign/cstrike15_src.git temp_leak
           cp -r temp_leak/vscript ./
           rm -rf temp_leak
-          echo "IyEgL3Vzci9iaW4vZW52IHB5dGhvbgkjIGVuY29kaW5nOiB1dGYtOAoKZGVmIG9wdGlvbnMoY29uZik6CiAgICBwYXNzCgpkZWYgY29uZmlndXJlKGNvbmYpOgogICAgcGFzcwoKZGVmIGJ1aWxkKGJsZCk6CiAgICBibGQoCiAgICAgICAgZmVhdHVyZXMgICAgID0gJ2N4eCBjeHhzdGxpYicsCiAgICAgICAgc291cmNlICAgICAgID0gYmxkLnBhdGguYW50X2dsb2IoJyoqLyouY3BwJyksCiAgICAgICAgdGFyZ2V0ICAgICAgID0gJ3ZzY3JpcHQnLAogICAgICAgIGluY2x1ZGVzICAgICA9ICcuIGxhbmd1YWdlcyBsYW5ndWFnZXMvc3F1aXJyZWwgaW5jbHVkZSAuLi9wdWJsaWMgLi4vY29tbW9uJywKICAgICAgICBjeHhmbGFncyAgICAgPSBbJy1zdGQ9YysrMTEnLCAnLVduby13cml0ZS1zdHJpbmdzJywgJy1Xbm8taW52YWxpZC1vZmZzZXQnXSwKICAgICk=" | base64 -d > vscript/wscript
+          cat > vscript/wscript <<'PY'
+          #! /usr/bin/env python
+          # encoding: utf-8
+
+          def options(conf):
+              pass
+
+          def configure(conf):
+              pass
+
+          def build(bld):
+              bld.shlib(
+                  features='c cxx',
+                  source=bld.path.ant_glob('**/*.cpp'),
+                  target='vscript',
+                  name='vscript',
+                  includes=[
+                      '.',
+                      'languages',
+                      'languages/squirrel/include',
+                      'languages/squirrel/sqplus',
+                      '../public',
+                      '../common',
+                  ],
+                  defines=['VSCRIPT_DLL_EXPORT', 'LUA_MOD_CASE_INSENSITIVE'],
+                  cxxflags=[
+                      '-std=c++11',
+                      '-Wno-write-strings',
+                      '-Wno-invalid-offset',
+                  ],
+                  use=['tier0', 'tier1', 'vstdlib'],
+                  install_path=bld.env.LIBDIR,
+              )
+          PY
           echo "===> VScript successfully injected!"
 
       - name: Cache iOS thirdparty deps + ANGLE
