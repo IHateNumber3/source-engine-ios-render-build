@@ -59,6 +59,9 @@ static const char *DoUniqueString( const char *pszBase )
 
 bool DoIncludeScript( const char *pszScript, HSCRIPT hScope )
 {
+	if ( !g_pScriptVM )
+		return false;
+
 	if ( !VScriptRunScript( pszScript, hScope, true ) )
 	{
 		g_pScriptVM->RaiseException( CFmtStr( "Failed to include script \"%s\"", ( pszScript ) ? pszScript : "unknown" ) );
@@ -120,7 +123,10 @@ bool VScriptClientInit()
 
 				if ( scriptLanguage == SL_SQUIRREL )
 				{
-					g_pScriptVM->Run( (const char *)g_Script_vscript_client, "vscript_client.nut" );
+					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_client, "vscript_client.nut" ) == SCRIPT_ERROR )
+					{
+						Warning( "VScript: failed to initialize vscript_client.nut.\n" );
+					}
 				}
 
 				VScriptRunScript( "mapspawn", false );
@@ -159,6 +165,7 @@ void VScriptClientTerm()
 class CVScriptGameSystem : public CAutoGameSystemPerFrame
 {
 public:
+	CVScriptGameSystem() : m_bAllowEntityCreationInScripts( false ) {}
 	// Inherited from IAutoServerSystem
 	virtual void LevelInitPreEntity( void )
 	{
