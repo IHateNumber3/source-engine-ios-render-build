@@ -457,9 +457,12 @@ void CPointTemplate::InputForceSpawn( inputdata_t &inputdata )
 //-----------------------------------------------------------------------------
 void ScriptInstallPreSpawnHook()
 {
-	if ( g_pScriptVM && !g_pScriptVM->ValueExists( "__ExecutePreSpawn" ) )
+	if ( !g_pScriptVM || g_pScriptVM->ValueExists( "__ExecutePreSpawn" ) )
+		return;
+
+	if ( g_pScriptVM->Run( g_Script_spawn_helper, "spawn_helper.nut" ) == SCRIPT_ERROR )
 	{
-		g_pScriptVM->Run( g_Script_spawn_helper );
+		Warning( "VScript: failed to initialize spawn_helper.nut; Entity Maker hooks are unavailable.\n" );
 	}
 }
 
@@ -472,7 +475,7 @@ void ScriptInstallPreSpawnHook()
 //-----------------------------------------------------------------------------
 bool ScriptPreInstanceSpawn( CScriptScope *pScriptScope, CBaseEntity *pChild, string_t iszKeyValueData )
 {
-	if ( !pScriptScope->IsInitialized() )
+	if ( !g_pScriptVM || !pScriptScope || !pChild || !pScriptScope->IsInitialized() )
 	{
 		return true;
 	}
@@ -495,7 +498,7 @@ bool ScriptPreInstanceSpawn( CScriptScope *pScriptScope, CBaseEntity *pChild, st
 
 void ScriptPostSpawn( CScriptScope *pScriptScope, CBaseEntity **ppEntities, int nEntities )
 {
-	if ( !pScriptScope->IsInitialized() )
+	if ( !g_pScriptVM || !pScriptScope || !ppEntities || nEntities <= 0 || !pScriptScope->IsInitialized() )
 		return;
 
 	HSCRIPT hPostSpawnFunc = pScriptScope->LookupFunction( "PostSpawn" );
