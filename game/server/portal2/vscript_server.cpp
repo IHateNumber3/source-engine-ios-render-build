@@ -39,6 +39,9 @@ inline CBaseEntity *ToEnt( HSCRIPT hScript )
 
 inline HSCRIPT ToHScript( CBaseEntity *pEnt )
 {
+	if ( !pEnt || !g_pScriptVM )
+		return NULL;
+
 	if ( !pEnt )
 		return NULL;
 	return pEnt->GetScriptInstance();
@@ -83,16 +86,25 @@ public:
 
 	HSCRIPT CreateByClassname( const char *className )
 	{
+	if ( !className || !*className )
+		return NULL;
+
 		return ToHScript( CreateEntityByName( className ) );
 	}
 
 	HSCRIPT FindByClassname( HSCRIPT hStartEntity, const char *szName )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByClassname( ToEnt( hStartEntity ), szName ) );
 	}
 
 	HSCRIPT FindByName( HSCRIPT hStartEntity, const char *szName )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByName( ToEnt( hStartEntity ), szName ) );
 	}
 
@@ -103,31 +115,49 @@ public:
 
 	HSCRIPT FindByTarget( HSCRIPT hStartEntity, const char *szName )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByTarget( ToEnt( hStartEntity ), szName ) );
 	}
 
 	HSCRIPT FindByModel( HSCRIPT hStartEntity, const char *szModelName )
 	{
+	if ( !szModelName || !*szModelName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByModel( ToEnt( hStartEntity ), szModelName ) );
 	}
 
 	HSCRIPT FindByNameNearest( const char *szName, const Vector &vecSrc, float flRadius )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByNameNearest( szName, vecSrc, flRadius ) );
 	}
 
 	HSCRIPT FindByNameWithin( HSCRIPT hStartEntity, const char *szName, const Vector &vecSrc, float flRadius )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByNameWithin( ToEnt( hStartEntity ), szName, vecSrc, flRadius ) );
 	}
 
 	HSCRIPT FindByClassnameNearest( const char *szName, const Vector &vecSrc, float flRadius )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByClassnameNearest( szName, vecSrc, flRadius ) );
 	}
 
 	HSCRIPT FindByClassnameWithin( HSCRIPT hStartEntity , const char *szName, const Vector &vecSrc, float flRadius )
 	{
+	if ( !szName || !*szName )
+		return NULL;
+
 		return ToHScript( gEntList.FindEntityByClassnameWithin( ToEnt( hStartEntity ), szName, vecSrc, flRadius ) );
 	}
 
