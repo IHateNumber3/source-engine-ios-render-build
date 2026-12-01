@@ -57,7 +57,7 @@ def build(bld):
 	# Portal 2 shared gameplay headers are split between the Portal base layer
 	# and the Portal 2-specific layer. Keep both visible to server compilation.
 	if bld.env.GAMES == 'portal2':
-		includes += ['../shared/portal', '../shared/portal2']
+		includes += ['../shared/portal2', '../shared/portal']
 
 	defines = []
 
