@@ -677,7 +677,10 @@ def configure(conf):
 	elif conf.options.DEDICATED:
 		conf.add_subproject(projects['dedicated'])
 	else:
-		conf.add_subproject(projects['game'])
+		game_projects = list(projects['game'])
+		if conf.options.GAMES in ['portal', 'portal2']:
+			game_projects.append('vscript')
+		conf.add_subproject(game_projects)
 
 def build(bld):
 	os.environ["CCACHE_DIR"] = os.path.abspath('.ccache/'+bld.env.COMPILER_CC+'/'+bld.env.DEST_OS+'/'+bld.env.DEST_CPU)
@@ -704,4 +707,7 @@ def build(bld):
 		elif bld.env.GL:
 			projects['game'] += ['togl']
 
-		bld.add_subproject(projects['game'])
+		game_projects = list(projects['game'])
+		if bld.env.GAMES in ['portal', 'portal2']:
+			game_projects.append('vscript')
+		bld.add_subproject(game_projects)
