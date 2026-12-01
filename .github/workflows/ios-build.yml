@@ -46,6 +46,16 @@ jobs:
           git -C temp_leak checkout --detach FETCH_HEAD
           cp -r temp_leak/vscript ./
           rm -rf temp_leak
+
+          # Fail early if the pinned Portal 2 VScript source snapshot is incomplete.
+          test -s vscript/vscript.cpp
+          test -s vscript/vscript.vpc
+          test -s vscript/languages/squirrel/vsquirrel/vsquirrel.cpp
+          test -s vscript/languages/squirrel/vsquirrel/init.nut
+          test -s vscript/languages/squirrel/sqplus/SqPlus.cpp
+          test -s vscript/languages/lua/vlua/vlua.cpp
+          test -s vscript/languages/lua/lua-5.1.4/src/lapi.c
+
           cat > vscript/wscript <<'PY'
           #! /usr/bin/env python
           # encoding: utf-8
