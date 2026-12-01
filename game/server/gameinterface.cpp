@@ -9,7 +9,7 @@
 #include "cbase.h"
 #ifdef PORTAL2
 #include "vscript/ivscript.h"
-extern IScriptManager *scriptmanager;
+IScriptManager *scriptmanager = NULL;
 #endif
 #include "gamestringpool.h"
 #include "mapentities_shared.h"
@@ -577,12 +577,6 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	ConnectTier2Libraries( &appSystemFactory, 1 );
 	ConnectTier3Libraries( &appSystemFactory, 1 );
 
-#ifdef PORTAL2
-	if ( !CommandLine()->CheckParm( "-noscripting" ) )
-	{
-		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
-	}
-#endif
 
 	// Connected in ConnectTier1Libraries
 	if ( cvar == NULL )
@@ -634,6 +628,12 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 		return false;
 	if ( IsX360() && (matchmaking = (IMatchmaking *)appSystemFactory( VENGINE_MATCHMAKING_VERSION, NULL )) == NULL )
 		return false;
+#ifdef PORTAL2
+	if ( !CommandLine()->CheckParm( "-noscripting" ) )
+	{
+		scriptmanager = (IScriptManager *)appSystemFactory( VSCRIPT_INTERFACE_VERSION, NULL );
+	}
+#endif
 
 	// If not running dedicated, grab the engine vgui interface
 	if ( !engine->IsDedicatedServer() )
