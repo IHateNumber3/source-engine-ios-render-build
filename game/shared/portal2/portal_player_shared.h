@@ -5,8 +5,8 @@
 // $NoKeywords: $
 //
 //=============================================================================//
-#ifndef PORTAL_PLAYER_SHARED_H
-#define PORTAL_PLAYER_SHARED_H
+#ifndef PORTAL2_PLAYER_SHARED_H
+#define PORTAL2_PLAYER_SHARED_H
 #pragma once
 
 #define PORTAL_PUSHAWAY_THINK_INTERVAL		(1.0f / 20.0f)
@@ -35,4 +35,4 @@ int GetChellConceptIndexFromString( const char *pszConcept );
 #endif
 
 
-#endif //PORTAL_PLAYER_SHARED_h
+#endif //PORTAL2_PLAYER_SHARED_H
