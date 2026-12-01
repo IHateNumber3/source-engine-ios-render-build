@@ -18,6 +18,7 @@
 #include "sceneentity.h"		// for exposing scene precache function
 #include "isaverestore.h"
 #include "portal2/portal_gamerules.h"
+#include "steam/isteamremotestorage.h"
 #ifdef _WIN32
 //#include "vscript_server_nut.h"
 #endif
@@ -591,6 +592,102 @@ static float ScriptTraceLine( const Vector &vecStart, const Vector &vecEnd, HSCR
 }
 
 #if defined( PORTAL2 )
+
+#define LOCAL_MAP_PLAY_ORDER_FILENAME "scripts/vo_progress.txt"
+
+// Persist the order in which community maps have been played. Cave VO scripts
+// use this list to avoid repeating map-completion dialogue.
+static CUtlVector< PublishedFileId_t > g_vecLocalMapPlayOrder;
+
+static bool LoadLocalMapPlayOrder( void )
+{
+	if ( !g_pFullFileSystem )
+	{
+		Warning( "VScript: filesystem is unavailable; cannot load map play order.\\n" );
+		return false;
+	}
+
+	KeyValues *pKV = new KeyValues( "MapPlayOrder" );
+	if ( !pKV->LoadFromFile( g_pFullFileSystem, LOCAL_MAP_PLAY_ORDER_FILENAME, "MOD" ) )
+	{
+		pKV->deleteThis();
+		return false;
+	}
+
+	g_vecLocalMapPlayOrder.Purge();
+	for ( KeyValues *sub = pKV->GetFirstSubKey(); sub != NULL; sub = sub->GetNextKey() )
+	{
+		if ( !Q_stricmp( sub->GetName(), "map" ) )
+		{
+			const PublishedFileId_t mapID = sub->GetUint64();
+			if ( mapID != 0 && g_vecLocalMapPlayOrder.Find( mapID ) == g_vecLocalMapPlayOrder.InvalidIndex() )
+			{
+				g_vecLocalMapPlayOrder.AddToTail( mapID );
+			}
+		}
+		else
+		{
+			Warning( "VScript: ignoring an invalid entry in the map play-order file.\\n" );
+		}
+	}
+
+	pKV->deleteThis();
+	return true;
+}
+
+static bool SaveLocalMapPlayOrder( void )
+{
+	if ( !g_pFullFileSystem )
+	{
+		Warning( "VScript: filesystem is unavailable; cannot save map play order.\\n" );
+		return false;
+	}
+
+	KeyValues *pKV = new KeyValues( "MapPlayOrder" );
+	KeyValues *pSubKeyTemplate = new KeyValues( "Map" );
+	pSubKeyTemplate->SetUint64( "map", 0 );
+
+	for ( int i = 0; i < g_vecLocalMapPlayOrder.Count(); ++i )
+	{
+		KeyValues *pNewKey = pSubKeyTemplate->MakeCopy();
+		pNewKey->SetUint64( "map", g_vecLocalMapPlayOrder[i] );
+		pKV->AddSubKey( pNewKey );
+		pKV->ElideSubKey( pNewKey );
+	}
+
+	const bool bSaved = pKV->SaveToFile( g_pFullFileSystem, LOCAL_MAP_PLAY_ORDER_FILENAME, "MOD" );
+	pSubKeyTemplate->deleteThis();
+	pKV->deleteThis();
+
+	if ( !bSaved )
+	{
+		Warning( "VScript: failed to save the map play-order file.\\n" );
+	}
+	return bSaved;
+}
+
+static int GetLocalMapIndexByPublishedFileID( PublishedFileId_t unFileID )
+{
+	const int nIndex = g_vecLocalMapPlayOrder.Find( unFileID );
+	return nIndex == g_vecLocalMapPlayOrder.InvalidIndex() ? -1 : nIndex;
+}
+
+static bool SetLocalMapPlayed( PublishedFileId_t unFileID )
+{
+	if ( unFileID == 0 || GetLocalMapIndexByPublishedFileID( unFileID ) != -1 )
+	{
+		return false;
+	}
+
+	g_vecLocalMapPlayOrder.AddToTail( unFileID );
+	if ( !SaveLocalMapPlayOrder() )
+	{
+		g_vecLocalMapPlayOrder.Remove( g_vecLocalMapPlayOrder.Count() - 1 );
+		return false;
+	}
+	return true;
+}
+
 static void SetDucking( const char *pszLayerName, const char *pszMixGroupName, float factor )
 {
 	if ( !pszLayerName || !*pszLayerName || !pszMixGroupName || !*pszMixGroupName )
@@ -703,6 +800,14 @@ bool VScriptServerInit()
 				}
 
 				VMPROF_SHOW( pszScriptLanguage, "virtual machine startup" );
+
+#if defined( PORTAL2 )
+				// The play-order file is optional on first launch.
+				if ( !LoadLocalMapPlayOrder() )
+				{
+					g_vecLocalMapPlayOrder.Purge();
+				}
+#endif
 
 				return true;
 			}
