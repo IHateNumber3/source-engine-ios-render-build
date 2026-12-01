@@ -40,6 +40,8 @@ def build(bld):
 	] + bld.env.INCLUDES_SDL2
 
 	defines = []
+	if bld.env.GAMES in ['portal', 'portal2']:
+		defines += ['VSCRIPT_SUPPORT']
 
 	libs = ['tier0','tier1','tier2','tier3','vstdlib','steam_api','appframework','SDL2','togl', 'UNWIND']
 
