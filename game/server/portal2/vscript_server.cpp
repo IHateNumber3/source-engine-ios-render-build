@@ -295,9 +295,42 @@ static bool LoopSinglePlayerMaps()
 	return loopsingleplayermaps.GetBool();
 }
 
+static void DoRecordAchievementEvent( const char *pszAchievementname, int iPlayerIndex )
+{
+	if ( !pszAchievementname || !*pszAchievementname )
+	{
+		DevWarning( "DoRecordAchievementEvent called without an achievement or stat name!\\n" );
+		return;
+	}
+
+	if ( iPlayerIndex < 0 )
+	{
+		DevWarning( "DoRecordAchievementEvent called with invalid player index (%s, %d)!\\n", pszAchievementname, iPlayerIndex );
+		return;
+	}
+
+	CBasePlayer *pPlayer = NULL;
+	if ( iPlayerIndex > 0 )
+	{
+		pPlayer = UTIL_PlayerByIndex( iPlayerIndex );
+		if ( !pPlayer )
+		{
+			DevWarning( "DoRecordAchievementEvent called with a player index that does not resolve to a player (%s, %d)!\\n", pszAchievementname, iPlayerIndex );
+			return;
+		}
+	}
+
+	UTIL_RecordAchievementEvent( pszAchievementname, pPlayer );
+}
+
+
 static const char *DoUniqueString( const char *pszBase )
 {
 	static char szBuf[512];
+	szBuf[0] = ' ';
+	if ( !g_pScriptVM )
+		return szBuf;
+
 	g_pScriptVM->GenerateUniqueKey( pszBase, szBuf, ARRAYSIZE(szBuf) );
 	return szBuf;
 }
@@ -461,6 +494,7 @@ bool VScriptServerInit()
 				ScriptRegisterFunction( g_pScriptVM, SendToConsole, "Send a string to the console as a command" );
 				ScriptRegisterFunction( g_pScriptVM, GetMapName, "Get the name of the map.");
 				ScriptRegisterFunction( g_pScriptVM, LoopSinglePlayerMaps, "Run the single player maps in a continuous loop." );
+				ScriptRegisterFunction( g_pScriptVM, DoRecordAchievementEvent, "Records achievement event or progress." );
 				ScriptRegisterFunctionNamed( g_pScriptVM, ScriptTraceLine, "TraceLine", "given 2 points & ent to ignore, return fraction along line that hits world or models" );
 
 				ScriptRegisterFunction( g_pScriptVM, Time, "Get the current server time" );
