@@ -427,7 +427,7 @@ bool VScriptServerInit()
 			}
 			else
 			{
-				DevWarning("-server_script '%s' is not available in this iOS VScript build; use 'squirrel'. virtual machine did NOT start.\\n", pszScriptLanguage );
+				DevWarning("-scriptlang '%s' is not available in this iOS VScript build; use 'squirrel'. virtual machine did NOT start.\n", pszScriptLanguage );
 				scriptLanguage = SL_NONE;
 			}
 
