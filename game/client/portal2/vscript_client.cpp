@@ -130,14 +130,14 @@ bool VScriptClientInit()
 				{
 					if ( g_pScriptVM->Run( (const char *)g_Script_vscript_client, "vscript_client.nut" ) == SCRIPT_ERROR )
 					{
-						Warning( "VScript: failed to initialize vscript_client.nut; skipping mapspawn.\\n" );
+						Warning( "VScript: failed to initialize vscript_client.nut; skipping mapspawn.\n" );
 						bBootstrapSucceeded = false;
 					}
 				}
 
 				if ( bBootstrapSucceeded && !VScriptRunScript( "mapspawn", false ) )
 				{
-					Warning( "VScript: failed to execute client mapspawn.nut.\\n" );
+					Warning( "VScript: failed to execute client mapspawn.nut.\n" );
 				}
 
 				VMPROF_SHOW( pszScriptLanguage, "virtual machine startup" );
