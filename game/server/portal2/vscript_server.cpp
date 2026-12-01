@@ -401,6 +401,8 @@ static void DoRecordAchievementEvent( const char *pszAchievementname, int iPlaye
 
 static const char *DoUniqueString( const char *pszBase )
 {
+	pszBase = pszBase ? pszBase : "";
+
 	static char szBuf[512];
 	szBuf[0] = 0;
 	if ( !g_pScriptVM )
