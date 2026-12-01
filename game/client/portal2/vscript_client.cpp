@@ -131,9 +131,9 @@ bool VScriptClientInit()
 				// Register entity and game-specific script descriptors before mapspawn.
 				g_pScriptVM->RegisterAllClasses();
 
-				if ( GameRules() )
+				if ( PortalGameRules() )
 				{
-					GameRules()->RegisterScriptFunctions();
+					PortalGameRules()->RegisterScriptFunctions();
 				}
 
 				//g_pScriptVM->RegisterInstance( &g_ScriptEntityIterator, "Entities" );
