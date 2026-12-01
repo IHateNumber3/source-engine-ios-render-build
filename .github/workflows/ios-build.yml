@@ -45,6 +45,35 @@ jobs:
           git -C temp_leak fetch --depth 1 origin cbd804efac775f8b8a2d64b8b4d8960a3a8712bb
           git -C temp_leak checkout --detach FETCH_HEAD
           cp -r temp_leak/vscript ./
+
+          # Restore the original Portal 2 client/server Squirrel bootstrap scripts.
+          # Valve's VPC generated these byte-array headers from the .nut files.
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def emit_header(source_name, header_name, symbol):
+              source = Path(source_name).read_bytes()
+              values = ["0x%02x" % value for value in source]
+              values.append("0x00")
+              lines = [", ".join(values[i:i + 16]) for i in range(0, len(values), 16)]
+              body = "static unsigned char %s[] = {\n    %s\n};\n" % (symbol, ",\n    ".join(lines))
+              target = Path(header_name)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(body, encoding="ascii")
+
+          emit_header(
+              "temp_leak/game/server/vscript_server.nut",
+              "game/server/portal2/vscript_server_nut.h",
+              "g_Script_vscript_server",
+          )
+          emit_header(
+              "temp_leak/game/client/vscript_client.nut",
+              "game/client/portal2/vscript_client_nut.h",
+              "g_Script_vscript_client",
+          )
+          PY
+          test -s game/server/portal2/vscript_server_nut.h
+          test -s game/client/portal2/vscript_client_nut.h
           rm -rf temp_leak
 
           # Fail early if the pinned Portal 2 VScript source snapshot is incomplete.
