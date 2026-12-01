@@ -62,16 +62,18 @@ jobs:
               target.write_text(body, encoding="ascii")
 
           emit_header(
-              "temp_leak/game/server/vscript_server.nut",
+              "game/server/portal2/vscript_server.nut",
               "game/server/portal2/vscript_server_nut.h",
               "g_Script_vscript_server",
           )
           emit_header(
-              "temp_leak/game/client/vscript_client.nut",
+              "game/client/portal2/vscript_client.nut",
               "game/client/portal2/vscript_client_nut.h",
               "g_Script_vscript_client",
           )
           PY
+          test -s game/server/portal2/vscript_server.nut
+          test -s game/client/portal2/vscript_client.nut
           test -s game/server/portal2/vscript_server_nut.h
           test -s game/client/portal2/vscript_client_nut.h
           rm -rf temp_leak
