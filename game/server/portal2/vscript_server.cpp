@@ -544,6 +544,24 @@ static float ScriptTraceLine( const Vector &vecStart, const Vector &vecEnd, HSCR
 	}
 }
 
+#if defined( PORTAL2 )
+static void SetDucking( const char *pszLayerName, const char *pszMixGroupName, float factor )
+{
+	if ( !pszLayerName || !*pszLayerName || !pszMixGroupName || !*pszMixGroupName )
+	{
+		Warning( "VScript: SetDucking requires a mix layer and mix group name.\n" );
+		return;
+	}
+
+	CReliableBroadcastRecipientFilter filter;
+	UserMessageBegin( filter, "SetMixLayerTriggerFactor" );
+		WRITE_STRING( pszLayerName );
+		WRITE_STRING( pszMixGroupName );
+		WRITE_FLOAT( factor );
+	MessageEnd();
+}
+#endif
+
 int GetDeveloperLevel()
 {
 	return developer.GetInt();
@@ -599,6 +617,9 @@ bool VScriptServerInit()
 				ScriptRegisterFunction( g_pScriptVM, DoIncludeScript, "Execute a script (internal)" );
 				ScriptRegisterFunction( g_pScriptVM, CreateProp, "Create a physics prop" );
 				ScriptRegisterFunction( g_pScriptVM, GetDeveloperLevel, "Gets the current developer level." );
+#if defined( PORTAL2 )
+				ScriptRegisterFunction( g_pScriptVM, SetDucking, "Sets the level of an audio ducking channel." );
+#endif
 
 				
 				// Register entity script descriptors before game-specific functions and mapspawn.
