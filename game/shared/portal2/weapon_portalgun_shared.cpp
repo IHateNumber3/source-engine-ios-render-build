@@ -366,7 +366,6 @@ void CWeaponPortalgun::PostAttack( void )
 #endif
 
 
-	int nSplitScreenSlot = pPlayer->GetSplitScreenPlayerSlot();
 	CBaseAnimating *pModelView =  pPlayer->GetViewModel();
 
 #if defined( CLIENT_DLL )
