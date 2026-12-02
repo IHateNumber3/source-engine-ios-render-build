@@ -149,8 +149,8 @@ public:
 
 	void SetCanFirePortal1( bool bCanFire = true );
 	void SetCanFirePortal2( bool bCanFire = true );
-	float CanFirePortal1( void ) { return m_bCanFirePortal1; }
-	float CanFirePortal2( void ) { return m_bCanFirePortal2; }
+	bool CanFirePortal1( void ) const;
+	bool CanFirePortal2( void ) const;
 
 	void PrimaryAttack( void );
 	void SecondaryAttack( void );
@@ -158,6 +158,8 @@ public:
 	void DelayAttack( float fDelay );
 
 	void DryFire( void );
+	void UseDeny( void );
+	void ResetRefireTime( void );
 	virtual float GetFireRate( void ) { return 0.7; };
 	void WeaponIdle( void );
 
