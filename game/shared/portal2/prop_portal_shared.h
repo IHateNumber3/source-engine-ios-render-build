@@ -15,7 +15,7 @@
 #include "cbase.h"
 
 #ifdef CLIENT_DLL
-#include "c_prop_portal.h"
+#include "../../client/portal2/c_prop_portal.h"
 #else
 #include "prop_portal.h"
 #endif
