@@ -23,7 +23,7 @@
 #include "prop_portal_shared.h"
 #include "particles_new.h"
 
-#include "c_portal_player.h"
+#include "portal2/c_portal_player.h"
 
 #include "c_pixel_visibility.h"
 
