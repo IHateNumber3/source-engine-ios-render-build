@@ -43,7 +43,7 @@ struct TracePortalPlacementInfo_t
 };
 
 #ifdef CLIENT_DLL
-#include "c_weapon_portalgun.h"
+#include "portal2/c_weapon_portalgun.h"
 #else
 #include "weapon_portalgun.h"
 #endif
