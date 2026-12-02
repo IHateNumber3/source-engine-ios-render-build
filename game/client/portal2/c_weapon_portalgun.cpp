@@ -175,6 +175,8 @@ BEGIN_NETWORK_TABLE( C_WeaponPortalgun, DT_WeaponPortalgun )
 	RecvPropFloat( RECVINFO( m_fEffectsMaxSize1 ) ), // HACK HACK! Used to make the gun visually change when going through a cleanser!
 	RecvPropFloat( RECVINFO( m_fEffectsMaxSize2 ) ),
 	RecvPropInt( RECVINFO( m_EffectState ) ),
+	RecvPropEHandle( RECVINFO( m_hPrimaryPortal ) ),
+	RecvPropEHandle( RECVINFO( m_hSecondaryPortal ) ),
 END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( C_WeaponPortalgun )
