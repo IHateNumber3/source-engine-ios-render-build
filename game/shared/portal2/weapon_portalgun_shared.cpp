@@ -415,8 +415,8 @@ void CWeaponPortalgun::PostAttack( void )
 	m_flNextSecondaryAttack = gpGlobals->curtime + flFireDelay;
 
 	// Held-button repeat fires get a different delay
-	m_flNextRepeatPrimaryAttack = gpGlobals->curtime + portalgun_held_button_fire_delay.GetFloat();
-	m_flNextRepeatSecondaryAttack = gpGlobals->curtime + portalgun_held_button_fire_delay.GetFloat();
+
+
 	// player "shoot" animation
 	pPlayer->SetAnimation( PLAYER_ATTACK1 );
 }
