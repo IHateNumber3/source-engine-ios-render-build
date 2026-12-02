@@ -6,6 +6,11 @@
 
 #ifndef PORTAL2_SHAREDDEFS_H
 #define PORTAL2_SHAREDDEFS_H
+
+// Shared default for the temporary Portal 2 paint/gel build switch.
+#ifndef PORTAL2_DISABLE_PAINT
+#define PORTAL2_DISABLE_PAINT 1
+#endif
 #ifdef _WIN32
 #pragma once
 #endif
