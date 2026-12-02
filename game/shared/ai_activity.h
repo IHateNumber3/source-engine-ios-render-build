@@ -2107,6 +2107,17 @@ typedef enum
 	ACT_SPELL_VM_ARM, 
 	ACT_SPELL_VM_FIRE,
 
+	// Portal 2 movement and weapon activities.
+	ACT_MP_RUN_SPEEDPAINT,
+	ACT_MP_LONG_FALL,
+	ACT_MP_TRACTORBEAM_FLOAT,
+	ACT_MP_DEATH_CRUSH,
+	ACT_MP_RUN_SPEEDPAINT_PRIMARY,
+	ACT_MP_DROWNING_PRIMARY,
+	ACT_MP_LONG_FALL_PRIMARY,
+	ACT_MP_TRACTORBEAM_FLOAT_PRIMARY,
+	ACT_MP_DEATH_CRUSH_PRIMARY,
+
 	// this is the end of the global activities, private per-monster activities start here.
 	LAST_SHARED_ACTIVITY,
 } Activity;
