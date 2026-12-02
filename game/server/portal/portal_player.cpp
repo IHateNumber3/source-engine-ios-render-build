@@ -2053,12 +2053,12 @@ void CPortal_Player::PreThink( void )
 
 	SetLocalAngles( vOldAngles );
 
-	// Cache the velocity before impact
+#if !PORTAL2_DISABLE_PAINT
+	// Cache the velocity before impact and update painted power only when Paint is enabled.
 	if( engine->HasPaintmap() )
 		m_PortalLocal.m_vPreUpdateVelocity = GetAbsVelocity();
-
-	// Update the painted power
 	UpdatePaintedPower();
+#endif
 
 	// Fade the input scale back in if we lost some
 	UpdateAirInputScaleFadeIn();
@@ -2111,8 +2111,10 @@ void CPortal_Player::PlayerDeathThink( void )
 		m_bSpawnFromDeath = true;
 	}
 
-	// Clear any painted powers
+#if !PORTAL2_DISABLE_PAINT
+	// Clear any painted powers.
 	CleansePaint();
+#endif
 
 	if (GetFlags() & FL_ONGROUND)
 	{
@@ -2675,11 +2677,13 @@ void CPortal_Player::Teleport( const Vector *newPosition, const QAngle *newAngle
 
 	m_flUsePostTeleportationBoxTime = sv_post_teleportation_box_time.GetFloat();
 
+#if !PORTAL2_DISABLE_PAINT
 	const PaintPowerInfo_t& speedPower = GetPaintPower( SPEED_POWER );
 	if( !IsInactivePower( speedPower ) )
 	{
 		m_PortalLocal.m_flAirInputScale = 0.0f;
 	}
+#endif
 
 	if ( newPosition )
 	{
@@ -5300,12 +5304,18 @@ void CPortal_Player::GivePortalPlayerItems( void )
 		GiveDefaultItems();
 	}
 
+#if PORTAL2_DISABLE_PAINT
+	// With Paint disabled, always give the player the Portal Gun.
+	bSpawnWithPaintGun = false;
+	bSpawnWithPortalGun = true;
+#else
 	//Check for the can carry both guns cheat
 	if( sv_can_carry_both_guns )
 	{
 		bSpawnWithPaintGun = true;
 		bSpawnWithPortalGun = true;
 	}
+#endif
 
 	if( bSpawnWithPortalGun )
 	{
@@ -5326,6 +5336,12 @@ void CPortal_Player::GivePortalPlayerItems( void )
 
 void CPortal_Player::GivePlayerPaintGun( bool bActivatePaintPowers, bool bSwitchTo )
 {
+#if PORTAL2_DISABLE_PAINT
+	// Paintgun is intentionally unavailable in this build.
+	(void)bActivatePaintPowers;
+	(void)bSwitchTo;
+	return;
+#else
 	CBaseCombatWeapon *pWeapon = Weapon_OwnsThisType( "weapon_paintgun", 0 );
 	CWeaponPaintGun *pPaintGun = NULL;
 
@@ -5366,6 +5382,7 @@ void CPortal_Player::GivePlayerPaintGun( bool bActivatePaintPowers, bool bSwitch
 	{
 		Weapon_Switch( pPaintGun );
 	}
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 
@@ -5458,11 +5475,14 @@ void CPortal_Player::GivePlayerWearable( const char *pItemName )
 
 void CPortal_Player::Weapon_Equip( CBaseCombatWeapon *pWeapon )
 {
+#if !PORTAL2_DISABLE_PAINT
 	if( pWeapon && FClassnameIs( pWeapon, "weapon_paintgun" ) )
 	{
 		m_PlayerGunType = PLAYER_PAINT_GUN;
 	}
-	else if( pWeapon && FClassnameIs( pWeapon, "weapon_portalgun" ) )
+	else
+#endif
+	if( pWeapon && FClassnameIs( pWeapon, "weapon_portalgun" ) )
 	{
 		m_PlayerGunType = PLAYER_PORTAL_GUN;
 	}
@@ -5526,6 +5546,9 @@ void CPortal_Player::SetWantsToSwapGuns( bool bWantsToSwap )
 
 void CPortal_Player::SwapThink()
 {
+#if PORTAL2_DISABLE_PAINT
+	return;
+#else
 	bool bIsMultiplayer = gpGlobals->maxClients > 1;
 	//Check if this player wants to swap guns
 	if( m_afButtonPressed & IN_ALT1 )
@@ -5623,8 +5646,7 @@ void CPortal_Player::SwapThink()
 			}
 		} //If other player wants to swap
 	} //If this player wants to swap
-
-
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 
