@@ -762,7 +762,9 @@ void CWeaponPortalgun::FirePortal1( void )
 		CProp_Portal *pPortal = m_hPrimaryPortal.Get();//CProp_Portal::FindPortal( m_iPortalLinkageGroupID, false );
 		if ( pPortal )
 		{
+			#if defined( GAME_DLL )
 			m_vecBluePortalPos = pPortal->m_vDelayedPosition;
+			#endif
 			pPortal->SetActive( true );
 			pPortal->ChangeTeam( GetTeamNumber() ); //copy team number from the gun
 		}
@@ -851,7 +853,9 @@ void CWeaponPortalgun::FirePortal2( void )
 		CProp_Portal *pPortal = m_hSecondaryPortal.Get(); //CProp_Portal::FindPortal( m_iPortalLinkageGroupID, true );
 		if ( pPortal )
 		{
+			#if defined( GAME_DLL )
 			m_vecOrangePortalPos = pPortal->m_vDelayedPosition;
+			#endif
 			pPortal->SetActive( true );
 			pPortal->ChangeTeam( GetTeamNumber() ); //copy team number from the gun
 		}
