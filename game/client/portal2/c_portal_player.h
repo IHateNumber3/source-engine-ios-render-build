@@ -39,7 +39,7 @@ public:
 	bool HasAttachedSplitScreenPlayers() const { return false; }
 	bool IsHoldingSomething() const { return false; }
 	bool IsTrickFiring() const { return false; }
-	QAngle GetTrickFireAngles() const { return EyeAngles(); }
+	QAngle GetTrickFireAngles() { return EyeAngles(); }
 	void ClearTrickFiring() {}
 
 	void ClientThink( void );
