@@ -22,7 +22,6 @@ $Project "Server (Portal 2)"
 {
 	$Folder	"Source Files"
 	{
-		$File	"$SRCDIR\game\shared\portal\paint_power_user_interface.cpp"
 		$File	"ai_eventresponse.cpp"
 		$File	"ai_eventresponse.h"
 		$File	"ai_relationship.cpp"
