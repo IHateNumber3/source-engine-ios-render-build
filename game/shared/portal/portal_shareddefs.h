@@ -30,6 +30,8 @@
 
 #define PORTAL_HIDE_PLAYER_RAGDOLL 1
 
+#ifndef PORTAL_SHARED_COMMON_ENUMS_DEFINED
+#define PORTAL_SHARED_COMMON_ENUMS_DEFINED
 enum PortalFizzleType_t
 {
 	PORTAL_FIZZLE_SUCCESS = 0,			// Placed fine (no fizzle)
@@ -73,6 +75,10 @@ enum PortalChallengeType
 
 	PORTAL_CHALLENGE_TOTAL
 };
+
+
+typedef PortalPlacedByType PortalPlacedBy_t;
+#endif // PORTAL_SHARED_COMMON_ENUMS_DEFINED
 
 extern char *g_ppszPortalPassThroughMaterials[];
 
