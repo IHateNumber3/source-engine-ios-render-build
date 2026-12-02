@@ -22,6 +22,7 @@ $Project "Client (Portal 2)"
 {
 	$Folder	"Source Files"
 	{
+		$File	"$SRCDIR\game\shared\portal\paint_power_user_interface.cpp"
 		-$File	"$SRCDIR\game\shared\weapon_parse_default.cpp"
 		$File	"hud_chat.cpp"
 		$File	"c_team_objectiveresource.cpp"
