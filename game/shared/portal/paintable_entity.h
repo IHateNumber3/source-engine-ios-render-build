@@ -5,9 +5,13 @@
 #ifndef PAINTABLE_ENTITY_BASE_H
 #define PAINTABLE_ENTITY_BASE_H
 
-#ifndef CLIENT_DLL
+#ifndef PORTAL2_DISABLE_PAINT
+#define PORTAL2_DISABLE_PAINT 1
+#endif
+
+#if !PORTAL2_DISABLE_PAINT && !defined(CLIENT_DLL)
 #include "paint_database.h"
-#endif // ifndef CLIENT_DLL
+#endif
 
 #include "paint_color_manager.h"
 
@@ -95,14 +99,25 @@ CPaintableEntity< BaseEntityType >::~CPaintableEntity()
 template< typename BaseEntityType >
 PaintPowerType CPaintableEntity< BaseEntityType >::GetPaintPowerAtPoint( const Vector& worldContactPt ) const
 {
+#if PORTAL2_DISABLE_PAINT
+	(void)worldContactPt;
+	return NO_POWER;
+#else
 	return m_iPaintPower;
+#endif
 }
 
 
 template< typename BaseEntityType >
 void CPaintableEntity< BaseEntityType >::Paint( PaintPowerType type, const Vector& worldContactPt )
 {
+#if PORTAL2_DISABLE_PAINT
+	(void)type;
+	(void)worldContactPt;
+	m_iPaintPower = NO_POWER;
+#else
 	m_iPaintPower = type;
+#endif
 }
 
 
@@ -115,7 +130,11 @@ void CPaintableEntity< BaseEntityType >::CleansePaint()
 template< typename BaseEntityType >
 PaintPowerType CPaintableEntity< BaseEntityType >::GetPaintedPower() const
 {
+#if PORTAL2_DISABLE_PAINT
+	return NO_POWER;
+#else
 	return m_iPaintPower;
+#endif
 }
 
 
