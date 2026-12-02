@@ -24,7 +24,6 @@ class CTriggerCatapult : public CBaseTrigger, public ITriggerCatapultAutoList
 
 public:
 	// ITriggerCatapultAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	CTriggerCatapult( void );
 
