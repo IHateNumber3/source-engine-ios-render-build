@@ -7,7 +7,7 @@
 #include "cbase.h"
 
 #include "game_timescale_shared.h"
-#include "basepropdoor.h"
+#include "BasePropDoor.h"
 #include "portal_player.h"
 #include "te_effect_dispatch.h"
 #include "gameinterface.h"
