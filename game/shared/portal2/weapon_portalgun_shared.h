@@ -31,7 +31,8 @@ struct TracePortalPlacementInfo_t
 		angFinalAngles( vec3_angle ),
 		pPlacementHelper( NULL )
 	{ 
-		UTIL_ClearTrace( tr );
+		memset( &tr, 0, sizeof( tr ) );
+		tr.fraction = 1.0f;
 	}
 
 	PortalPlacementResult_t	ePlacementResult;	// The final indicator of if the portal succeeded in placement
