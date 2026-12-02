@@ -5319,8 +5319,11 @@ void CPortal_Player::GivePortalPlayerItems( void )
 
 	if( bSpawnWithPortalGun )
 	{
-		bool bSwitchToPortalGun = !bIs2GunsMap;
-
+#if PORTAL2_DISABLE_PAINT
+		const bool bSwitchToPortalGun = true;
+#else
+		const bool bSwitchToPortalGun = !bIs2GunsMap;
+#endif
 		GivePlayerPortalGun( true, bSwitchToPortalGun );
 	}
 
