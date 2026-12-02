@@ -33,7 +33,6 @@ public:
 	CTriggerPortalCleanser( void );
 
 	// ITriggerPortalCleanserAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	virtual void Spawn( void );
 	virtual void Precache( void );
