@@ -158,17 +158,20 @@ void PropPaintPowerUser<BasePropType>::Spawn()
 		m_nOriginalMaterialIndex = pPhysObject->GetMaterialIndex();
 	}
 
+#if !PORTAL2_DISABLE_PAINT
 	this->AddFlag( FL_AFFECTED_BY_PAINT );
 	if( m_PrePaintedPower != NO_POWER )
 	{
 		this->Paint( (PaintPowerType)m_PrePaintedPower, vec3_origin );
 	}
+#endif
 }
 
 
 template< typename BasePropType >
 void PropPaintPowerUser<BasePropType>::VPhysicsCollision( int index, gamevcollisionevent_t *pEvent )
 {
+#if !PORTAL2_DISABLE_PAINT
 	if( engine->HasPaintmap() )
 	{
 		CBaseEntity* pOther = pEvent->pEntities[!index];
@@ -188,6 +191,7 @@ void PropPaintPowerUser<BasePropType>::VPhysicsCollision( int index, gamevcollis
 		// Add info to paint power info
 		this->AddSurfacePaintPowerInfo( contact, 0 );
 	}
+#endif
 
 	BaseClass::VPhysicsCollision( index, pEvent );
 }
@@ -195,10 +199,12 @@ void PropPaintPowerUser<BasePropType>::VPhysicsCollision( int index, gamevcollis
 template< typename BasePropType >
 void PropPaintPowerUser<BasePropType>::VPhysicsUpdate( IPhysicsObject *pPhysics )
 {
+#if !PORTAL2_DISABLE_PAINT
 	if( engine->HasPaintmap() )
 	{
 		UpdatePaintPowersFromContacts();
 	}
+#endif
 
 	BaseClass::VPhysicsUpdate( pPhysics );
 }
@@ -206,6 +212,9 @@ void PropPaintPowerUser<BasePropType>::VPhysicsUpdate( IPhysicsObject *pPhysics 
 template< typename BasePropType >
 void PropPaintPowerUser<BasePropType>::UpdatePaintPowersFromContacts()
 {
+#if PORTAL2_DISABLE_PAINT
+	return;
+#else
 	//If the prop is held by a player
 	if( GetPlayerHoldingEntity( this ) )
 	{
@@ -265,6 +274,7 @@ void PropPaintPowerUser<BasePropType>::UpdatePaintPowersFromContacts()
 		// Clear all current data
 		this->ClearSurfacePaintPowerInfo();
 	}
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 
@@ -272,6 +282,9 @@ void PropPaintPowerUser<BasePropType>::UpdatePaintPowersFromContacts()
 template< typename BasePropType >
 void PropPaintPowerUser<BasePropType>::ChooseActivePaintPowers( BaseClass_PaintPowerInfoVector& activePowers )
 {
+#if PORTAL2_DISABLE_PAINT
+	activePowers.RemoveAll();
+#else
 	this->MapSurfacesToPowers();
 
 	// Get the contacts
@@ -337,6 +350,7 @@ void PropPaintPowerUser<BasePropType>::ChooseActivePaintPowers( BaseClass_PaintP
 
 	// Add the power to the active list
 	activePowers.AddToTail( desiredPower );
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 template< typename BasePropType >
@@ -467,6 +481,11 @@ int PropPaintPowerUser<BasePropType>::GetSpeedMaterialIndex()
 template< typename BasePropType >
 void PropPaintPowerUser<BasePropType>::Paint( PaintPowerType type, const Vector& worldContactPt )
 {
+#if PORTAL2_DISABLE_PAINT
+	(void)type;
+	(void)worldContactPt;
+	return;
+#else
 	BaseClass::Paint( type, worldContactPt );
 
 	IPhysicsObject* pPhysicsObject = this->VPhysicsGetObject();
@@ -474,6 +493,7 @@ void PropPaintPowerUser<BasePropType>::Paint( PaintPowerType type, const Vector&
 	{
 		pPhysicsObject->Wake();
 	}
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 #endif // ifndef PROP_PAINT_POWER_USER_H
