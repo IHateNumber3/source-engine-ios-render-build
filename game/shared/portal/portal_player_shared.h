@@ -9,6 +9,14 @@
 #define PORTAL_PLAYER_SHARED_H
 #pragma once
 
+// Temporary, reversible build switch: set to 0 to restore Portal 2 paint powers.
+#define PORTAL2_DISABLE_PAINT 1
+
+#include "mathlib/ssemath.h"
+#ifndef CONTENTS_BRUSH_PAINT
+#define CONTENTS_BRUSH_PAINT 0
+#endif
+
 #include "studio.h"
 #include "paint_color_manager.h"
 #include "CegClientWrapper.h"
