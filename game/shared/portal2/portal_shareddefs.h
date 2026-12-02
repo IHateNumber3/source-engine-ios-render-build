@@ -37,7 +37,7 @@ enum PortalPlacementResult_t
 
 #define MIN_FLING_SPEED 300
 
-#define PORTAL_HIDE_PLAYER_RAGDOLL
+#define PORTAL_HIDE_PLAYER_RAGDOLL 1
 
 enum PortalFizzleType_t
 {
