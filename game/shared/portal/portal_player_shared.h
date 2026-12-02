@@ -15,8 +15,10 @@
 #endif
 
 #include "mathlib/ssemath.h"
-#ifndef CONTENTS_BRUSH_PAINT
-#define CONTENTS_BRUSH_PAINT 0
+#if PORTAL2_DISABLE_PAINT
+#define PORTAL2_PAINT_CONTENTS_MASK 0
+#else
+#define PORTAL2_PAINT_CONTENTS_MASK CONTENTS_BRUSH_PAINT
 #endif
 
 #include "studio.h"
@@ -207,8 +209,8 @@ struct BrushContact
 
 typedef CUtlVector<BrushContact> ContactVector;
 typedef CUtlVector<cplane_t> CollisionPlaneVector;
-void ComputeAABBContactsWithBrushEntity( ContactVector& contacts, const Vector& boxOrigin, const Vector& boxMin, const Vector& boxMax, CBaseEntity* pBrushEntity, int contentsMask = CONTENTS_BRUSH_PAINT );
-void ComputeAABBContactsWithBrushEntity( ContactVector& contacts, const cplane_t *pClipPlanes, int iClipPlaneCount, const Vector& boxOrigin, const Vector& boxMin, const Vector& boxMax, CBaseEntity* pBrushEntity, int contentsMask = CONTENTS_BRUSH_PAINT );
+void ComputeAABBContactsWithBrushEntity( ContactVector& contacts, const Vector& boxOrigin, const Vector& boxMin, const Vector& boxMax, CBaseEntity* pBrushEntity, int contentsMask = PORTAL2_PAINT_CONTENTS_MASK );
+void ComputeAABBContactsWithBrushEntity( ContactVector& contacts, const cplane_t *pClipPlanes, int iClipPlaneCount, const Vector& boxOrigin, const Vector& boxMin, const Vector& boxMax, CBaseEntity* pBrushEntity, int contentsMask = PORTAL2_PAINT_CONTENTS_MASK );
 
 #ifndef CLIENT_DLL
 class CPortal_Player;
