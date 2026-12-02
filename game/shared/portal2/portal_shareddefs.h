@@ -18,6 +18,36 @@
 #define PORTAL_HALF_DEPTH 2.0f
 #define PORTAL_BUMP_FORGIVENESS 2.0f
 
+// Legacy analog placement values used by the Portal 2 server weapon/placement path.
+// Keep these as float results: they are placement-success weights, not enum values.
+#ifndef PORTAL_ANALOG_SUCCESS_NO_BUMP
+#define PORTAL_ANALOG_SUCCESS_NO_BUMP 1.0f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_BUMPED
+#define PORTAL_ANALOG_SUCCESS_BUMPED 0.3f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_CANT_FIT
+#define PORTAL_ANALOG_SUCCESS_CANT_FIT 0.1f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_CLEANSER
+#define PORTAL_ANALOG_SUCCESS_CLEANSER 0.028f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_OVERLAP_LINKED
+#define PORTAL_ANALOG_SUCCESS_OVERLAP_LINKED 0.027f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_NEAR
+#define PORTAL_ANALOG_SUCCESS_NEAR 0.0265f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_INVALID_VOLUME
+#define PORTAL_ANALOG_SUCCESS_INVALID_VOLUME 0.026f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_INVALID_SURFACE
+#define PORTAL_ANALOG_SUCCESS_INVALID_SURFACE 0.025f
+#endif
+#ifndef PORTAL_ANALOG_SUCCESS_PASSTHROUGH_SURFACE
+#define PORTAL_ANALOG_SUCCESS_PASSTHROUGH_SURFACE 0.0f
+#endif
+
 enum PortalPlacementResult_t
 {
 	// Success cases
