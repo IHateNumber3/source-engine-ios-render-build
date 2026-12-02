@@ -12,6 +12,13 @@
 
 #include "c_baseentity.h"
 
+#ifdef CLIENT_DLL
+class C_Portal_Base2D;
+typedef C_Portal_Base2D CPortal_Base2D;
+#else
+class CPortal_Base2D;
+#endif
+
 class C_InfoPlacementHelper : public C_BaseEntity
 {
 public:
