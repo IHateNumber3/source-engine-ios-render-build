@@ -37,6 +37,7 @@ public:
 	int GetSplitScreenPlayerSlot() const { return -1; }
 	bool IsSplitScreenPlayer() const { return false; }
 	bool HasAttachedSplitScreenPlayers() const { return false; }
+	bool IsHoldingSomething() const { return m_bIsHoldingSomething; }
 
 	void ClientThink( void );
 	void FixTeleportationRoll( void );
@@ -164,6 +165,7 @@ private:
 	int	  m_iPlayerSoundType;
 
 	bool  m_bHeldObjectOnOppositeSideOfPortal;
+	CNetworkVar( bool, m_bIsHoldingSomething );
 	CProp_Portal *m_pHeldObjectPortal;
 
 	int	m_iForceNoDrawInPortalSurface; //only valid for one frame, used to temp disable drawing of the player model in a surface because of freaky artifacts
