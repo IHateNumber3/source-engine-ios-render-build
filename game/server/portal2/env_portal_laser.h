@@ -25,7 +25,6 @@ class CPortalLaser : public CBaseAnimating, public IPortalLaserAutoList
 
 public:
 	// IPortalLaserAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	CPortalLaser();
 	~CPortalLaser();
