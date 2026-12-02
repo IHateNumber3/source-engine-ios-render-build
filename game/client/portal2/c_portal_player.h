@@ -38,6 +38,9 @@ public:
 	bool IsSplitScreenPlayer() const { return false; }
 	bool HasAttachedSplitScreenPlayers() const { return false; }
 	bool IsHoldingSomething() const { return false; }
+	bool IsTrickFiring() const { return false; }
+	QAngle GetTrickFireAngles() const { return EyeAngles(); }
+	void ClearTrickFiring() {}
 
 	void ClientThink( void );
 	void FixTeleportationRoll( void );
