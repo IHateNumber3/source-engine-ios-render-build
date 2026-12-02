@@ -10,7 +10,9 @@
 #pragma once
 
 // Temporary, reversible build switch: set to 0 to restore Portal 2 paint powers.
+#ifndef PORTAL2_DISABLE_PAINT
 #define PORTAL2_DISABLE_PAINT 1
+#endif
 
 #include "mathlib/ssemath.h"
 #ifndef CONTENTS_BRUSH_PAINT
