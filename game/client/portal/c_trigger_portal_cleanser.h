@@ -24,7 +24,6 @@ public:
 	C_TriggerPortalCleanser();
 
 	// ITriggerPortalCleanserAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	virtual void OnDataChanged( DataUpdateType_t type );
 
