@@ -22,7 +22,7 @@ on:
 
 jobs:
   build-ios-ipa:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 120
 
     steps:
