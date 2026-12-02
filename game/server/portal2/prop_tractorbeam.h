@@ -1,6 +1,6 @@
 //========= Copyright © Valve Corporation, All rights reserved. ============//
 //
-// Purpose:
+// Purpose: 
 //
 //==========================================================================//
 
@@ -10,8 +10,8 @@
 #pragma once
 #endif
 
-#include "utlvector.h"                // vectors of projected walls
-#include "portal_base2d.h"            // portal utils to redirect through portals
+#include "utlvector.h"				// vectors of projected walls
+#include "portal_base2d.h"			// portal utils to redirect through portals
 #include "baseprojector.h"
 #include "projected_entity_ambient_sound_proxy.h"
 
@@ -32,12 +32,12 @@ public:
 
 	virtual void Project( void );
 
-	float GetLinearForce( void ) const { return m_flLinearForce; }
+	float	GetLinearForce( void ) const { return m_flLinearForce; }
 	bool IsReversed() const;
 
 protected:
 	virtual CBaseProjectedEntity *CreateNewProjectedEntity( void );
-	void InputSetLinearForce( inputdata_t &indata );
+	void	InputSetLinearForce( inputdata_t &indata );
 	virtual void Shutdown();
 
 	CNetworkVar( float, m_flLinearForce );
