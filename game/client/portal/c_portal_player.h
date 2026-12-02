@@ -33,6 +33,11 @@ public:
 	C_Portal_Player();
 	~C_Portal_Player( void );
 
+	// The iOS client is single-player; keep shared Portal 2 weapon code compatible.
+	int GetSplitScreenPlayerSlot() const { return -1; }
+	bool IsSplitScreenPlayer() const { return false; }
+	bool HasAttachedSplitScreenPlayers() const { return false; }
+
 	void ClientThink( void );
 	void FixTeleportationRoll( void );
 
