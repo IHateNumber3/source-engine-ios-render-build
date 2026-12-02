@@ -373,24 +373,11 @@ void CWeaponPortalgun::PostAttack( void )
 	if ( !prediction->InPrediction() || prediction->IsFirstTimePredicted() )
 #endif
 	{
-		if ( ( pPlayer->IsSplitScreenPlayer() || pPlayer->HasAttachedSplitScreenPlayers() ) && nSplitScreenSlot != -1 )
-		{
-#if defined( CLIENT_DLL )
-			if ( pModelView )
-			{
-				CUtlReference<CNewParticleEffect> m_hPortalGunMuzzle = pModelView->ParticleProp()->Create( "portalgun_muzzleflash_FP", PATTACH_POINT_FOLLOW, "muzzle" );
-				m_hPortalGunMuzzle->SetDrawOnlyForSplitScreenUser( nSplitScreenSlot );
-				m_hPortalGunMuzzle = NULL;
-			}
-			DispatchParticleEffect( "portalgun_muzzleflash", PATTACH_POINT_FOLLOW, this, "muzzle");
+		#if defined( CLIENT_DLL )
+		if ( pModelView )
+			DispatchParticleEffect( "portalgun_muzzleflash_FP", PATTACH_POINT_FOLLOW, pModelView, "muzzle" );
+		DispatchParticleEffect( "portalgun_muzzleflash", PATTACH_POINT_FOLLOW, this, "muzzle" );
 #endif
-		}
-		else
-		{
-			if ( pModelView )
-				DispatchParticleEffect( "portalgun_muzzleflash_FP", PATTACH_POINT_FOLLOW, pModelView, "muzzle" );
-			DispatchParticleEffect( "portalgun_muzzleflash", PATTACH_POINT_FOLLOW, this, "muzzle");
-		}
 	}
 
 	float flFireDelay = portalgun_fire_delay.GetFloat();
