@@ -186,6 +186,8 @@ protected:
 	void FirePortal1( void );
 	void FirePortal2( void );
 	PortalPlacementResult_t FirePortal( bool bPortal2, Vector *pVector = 0 );
+	bool TraceFirePortal( const Vector &vTraceStart, const Vector &vDirection, bool bPortal2, PortalPlacedBy_t ePlacedBy, TracePortalPlacementInfo_t &placementInfo );
+	void SetLastFiredPortal( int iLastFiredPortal ) { m_iLastFiredPortal = iLastFiredPortal; }
 
 	enum EffectType_t
 	{
