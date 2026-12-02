@@ -175,6 +175,7 @@ protected:
 
 	// Portalgun effects
 	void	DoEffect( int effectType, Vector *pos = NULL );
+	void DoEffectBlast( CBaseEntity *pOwner, bool bPortal2, int iPlacedBy, const Vector &ptStart, const Vector &ptFinalPos, const QAngle &qStartAngles, float fDelay );
 
 	void	DoEffectClosed( void );
 	void	DoEffectReady( void );
