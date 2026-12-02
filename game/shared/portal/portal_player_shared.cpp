@@ -301,7 +301,7 @@ void CPortal_Player::PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, 
 
 	// Play the paint step sound if applicable
 	bool shouldPlayPaintStepSound = false;
-	#if !defined(PORTAL2_DISABLE_PAINT)
+	#if !PORTAL2_DISABLE_PAINT
 	if( engine->HasPaintmap() )
 	{
 		CBaseEntity const* pGroundEntity = GetGroundEntity();
@@ -316,7 +316,7 @@ void CPortal_Player::PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, 
 			}
 		}
 	}
-	#endif // !PORTAL2_DISABLE_PAINT
+	#endif // PORTAL2_DISABLE_PAINT
 
 	if( shouldPlayPaintStepSound )
 	{
