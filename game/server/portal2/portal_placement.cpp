@@ -28,8 +28,12 @@
 #include "CegClientWrapper.h"
 
 
+#if !PORTAL2_DISABLE_PAINT
 #include "paint_color_manager.h"
+#endif
+#if !PORTAL2_DISABLE_PAINT
 ConVar sv_portal_placement_on_paint("sv_portal_placement_on_paint", "1", FCVAR_REPLICATED | FCVAR_CHEAT, "Enable/Disable placing portal on painted surfaces");
+#endif
 
 ConVar sv_portal_placement_never_fail("sv_portal_placement_never_fail", "0", FCVAR_REPLICATED | FCVAR_CHEAT );
 extern ConVar sv_allow_mobile_portals;
@@ -73,6 +77,15 @@ bool IsMaterialInList( const csurface_t &surface, char *g_ppszMaterials[] )
 	return false;
 }
 
+// Keep the public helpers available while paint powers are disabled.
+#if PORTAL2_DISABLE_PAINT
+void InitPortalPaintPowerValue() {}
+bool IsOnPortalPaint( const trace_t &tr )
+{
+	(void)tr;
+	return false;
+}
+#else
 // exposed here as non-constant so CEG can populate the value at DLL init time
 static int CEG_PORTAL_POWER = 0xffffffff; // no paint power until correctly initialized
 CEG_NOINLINE void InitPortalPaintPowerValue()
@@ -90,29 +103,19 @@ CEG_NOINLINE bool IsOnPortalPaint( const trace_t &tr )
 			return false;
 
 		PaintPowerType paintPower = NO_POWER;
-
-		//Trace for paint on the surface if it is the world
 		if( tr.m_pEnt->IsBSPModel() )
 		{
-			// enable portal placement on painted surface
 			paintPower = UTIL_Paint_TracePower( tr.m_pEnt, tr.endpos, tr.plane.normal );
 		}
-		else //For entities
+		else if( FClassnameIs( tr.m_pEnt, "func_brush" ) )
 		{
-			if( FClassnameIs( tr.m_pEnt, "func_brush" ) )
-			{
-				paintPower = MapColorToPower( tr.m_pEnt->GetRenderColor() );
-			}
+			paintPower = MapColorToPower( tr.m_pEnt->GetRenderColor() );
 		}
-
-		if( paintPower == CEG_PORTAL_POWER )
-		{
-			return true;
-		}
+		return paintPower == CEG_PORTAL_POWER;
 	}
-
 	return false;
 }
+#endif
 
 // exposed here as non-constant so CEG can populate the value at DLL init time
 static unsigned short CEG_SURF_NO_PORTAL_FLAG = 0xffff; // portals can't be placed until correctly initialized
