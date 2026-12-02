@@ -176,6 +176,7 @@ protected:
 	void	DoEffectReady( void );
 	void	DoEffectHolding( void );
 	void	DoEffectNone( void );
+	void PostAttack( void );
 
 	enum EffectType_t
 	{
