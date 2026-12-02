@@ -756,7 +756,7 @@ void CWeaponPortalgun::FirePortal1( void )
 		{
 			CProp_Portal *pPortal = m_hPrimaryPortal.Get();
 			CProp_Portal *pOtherPortal = m_hSecondaryPortal.Get();
-			if( pOtherPortal && pOtherPortal->IsActive() )
+			if( pOtherPortal && pOtherPortal->m_bActivated )
 			{
 				pPortal->m_hLinkedPortal = pOtherPortal;
 				pOtherPortal->m_hLinkedPortal = pPortal;
