@@ -293,7 +293,7 @@ const PaintPowerInfo_t* PaintPowerUser<BaseEntityType>::FindHighestPriorityActiv
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::AddSurfacePaintPowerInfo( const PaintPowerInfo_t& contact, char const* context )
 {
-#if defined(PORTAL2_DISABLE_PAINT)
+#if PORTAL2_DISABLE_PAINT
 	// Paint powers are temporarily disabled for the iOS build.
 	return;
 #else
@@ -350,7 +350,7 @@ void PaintPowerUser<BaseEntityType>::ChooseActivePaintPowers( PaintPowerInfoVect
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::UpdatePaintPowers()
 {
-#if defined(PORTAL2_DISABLE_PAINT)
+#if PORTAL2_DISABLE_PAINT
 	// Paint powers are temporarily disabled for the iOS build.
 	return;
 #else
