@@ -293,6 +293,10 @@ const PaintPowerInfo_t* PaintPowerUser<BaseEntityType>::FindHighestPriorityActiv
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::AddSurfacePaintPowerInfo( const PaintPowerInfo_t& contact, char const* context )
 {
+#if defined(PORTAL2_DISABLE_PAINT)
+	// Paint powers are temporarily disabled for the iOS build.
+	return;
+#else
 	if ( !engine->HasPaintmap() )
 	{
 		Warning( "MEMORY LEAK: adding surface paint powers in a level with no paintmaps.\n" );
@@ -321,8 +325,9 @@ void PaintPowerUser<BaseEntityType>::AddSurfacePaintPowerInfo( const PaintPowerI
 		// Add the new surface info
 		m_ContextSurfacePaintPowerInfo[index].paintPowerInfo.AddToTail( contact );
 	}
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::ChooseActivePaintPowers( PaintPowerInfoVector& activePowers  )
@@ -345,6 +350,10 @@ void PaintPowerUser<BaseEntityType>::ChooseActivePaintPowers( PaintPowerInfoVect
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::UpdatePaintPowers()
 {
+#if defined(PORTAL2_DISABLE_PAINT)
+	// Paint powers are temporarily disabled for the iOS build.
+	return;
+#else
 	// Only update if there's paint in the map
 	if( engine->HasPaintmap() )
 	{
@@ -409,8 +418,9 @@ void PaintPowerUser<BaseEntityType>::UpdatePaintPowers()
 			}
 		}
 	}
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 template< typename BaseEntityType >
 void PaintPowerUser<BaseEntityType>::ClearSurfacePaintPowerInfo()
