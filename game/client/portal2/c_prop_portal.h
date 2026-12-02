@@ -21,6 +21,7 @@
 
 struct dlight_t;
 class C_DynamicLight;
+class C_BasePlayer;
 
 class C_Prop_Portal : public CPortalRenderable_FlatBasic
 {
