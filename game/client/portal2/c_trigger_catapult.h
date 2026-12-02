@@ -24,7 +24,6 @@ class C_TriggerCatapult : public C_BaseTrigger, public ITriggerCatapultAutoList
 
 public:
 	// ITriggerTractorBeamAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	void			LaunchByTarget( CBaseEntity *pVictim, CBaseEntity *pTarget  );
 	Vector			CalculateLaunchVector( CBaseEntity *pVictim, CBaseEntity *pTarget  );
