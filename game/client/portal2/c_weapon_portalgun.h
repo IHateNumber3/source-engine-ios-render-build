@@ -120,6 +120,10 @@ private:
 	CNetworkVar( float,	m_fEffectsMaxSize1 );
 	CNetworkVar( float,	m_fEffectsMaxSize2 );
 
+	// Client-side portal handles used by Portal 2 prediction.
+	CHandle<C_Prop_Portal> m_hPrimaryPortal;
+	CHandle<C_Prop_Portal> m_hSecondaryPortal;
+
 public:
 	virtual const Vector& GetBulletSpread( void )
 	{
@@ -177,6 +181,9 @@ protected:
 	void	DoEffectHolding( void );
 	void	DoEffectNone( void );
 	void PostAttack( void );
+	Activity GetPrimaryAttackActivity( void );
+	void FirePortal1( void );
+	void FirePortal2( void );
 
 	enum EffectType_t
 	{
