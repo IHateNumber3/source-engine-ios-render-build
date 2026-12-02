@@ -1654,6 +1654,11 @@ const char *CPortal_Player::GetPlayerModelName( void )
 
 void CPortal_Player::UpdatePaintedPower()
 {
+#if PORTAL2_DISABLE_PAINT
+	// Clear any stale paint state without running paint effects.
+	m_PortalLocal.m_PaintedPowerType = NO_POWER;
+	m_PortalLocal.m_PaintedPowerTimer.Invalidate();
+#else
 #ifndef CLIENT_DLL
 
 	if( player_loses_painted_power_over_time.GetBool() &&
@@ -1723,8 +1728,9 @@ void CPortal_Player::UpdatePaintedPower()
 	}
 
 #endif	// ifndef CLIENT_DLL
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 void CPortal_Player::UpdateAirInputScaleFadeIn()
 {
@@ -1843,12 +1849,21 @@ void CPortal_Player::SetInputVector( const Vector& vInput )
 
 PaintPowerType CPortal_Player::GetPaintPowerAtPoint( const Vector& worldContactPt ) const
 {
+#if PORTAL2_DISABLE_PAINT
+	(void)worldContactPt;
+	return NO_POWER;
+#else
 	return m_PortalLocal.m_PaintedPowerType;
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 void CPortal_Player::Paint( PaintPowerType type, const Vector& worldContactPt )
 {
+#if PORTAL2_DISABLE_PAINT
+	(void)type;
+	(void)worldContactPt;
+#else
 	if( player_can_use_painted_power.GetBool() || player_paint_effects_enabled.GetBool() )
 	{
 #ifdef CLIENT_DLL
@@ -1884,11 +1899,16 @@ void CPortal_Player::Paint( PaintPowerType type, const Vector& worldContactPt )
 		m_PortalLocal.m_PaintedPowerType = type;
 		m_PortalLocal.m_PaintedPowerTimer.Start( player_paint_effects_duration.GetFloat() );
 	}
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 void CPortal_Player::CleansePaint()
 {
+#if PORTAL2_DISABLE_PAINT
+	m_PortalLocal.m_PaintedPowerType = NO_POWER;
+	m_PortalLocal.m_PaintedPowerTimer.Invalidate();
+#else
 	BaseClass::CleansePaint();
 	m_PortalLocal.m_PaintedPowerType = NO_POWER;
 	m_PortalLocal.m_PaintedPowerTimer.Invalidate();
@@ -1896,8 +1916,9 @@ void CPortal_Player::CleansePaint()
 #ifdef CLIENT_DLL
 	m_PaintScreenEffectCooldownTimer.Invalidate();
 #endif
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 // Paint power debug
 void CPortal_Player::DrawJumpHelperDebug( PaintPowerConstIter begin, PaintPowerConstIter end, float duration, bool noDepthTest, const PaintPowerInfo_t* pSelected ) const
@@ -2042,6 +2063,9 @@ void CPortal_Player::ChooseBestPaintPowersInRange( PaintPowerChoiceResultArray& 
 //-----------------------------------------------------------------------------
 void CPortal_Player::ChooseActivePaintPowers( PaintPowerInfoVector& activePowers )
 {
+#if PORTAL2_DISABLE_PAINT
+	activePowers.RemoveAll();
+#else
 	// Get all world contacts
 	DeterminePaintContacts();
 
@@ -2274,8 +2298,9 @@ void CPortal_Player::ChooseActivePaintPowers( PaintPowerInfoVector& activePowers
 		}
 		DevMsg("==============================\n");
 	}
-}
 
+#endif // PORTAL2_DISABLE_PAINT
+}
 
 ConVar sv_paint_trigger_sound_delay( "sv_paint_trigger_sound_delay", "0.1f", FCVAR_REPLICATED );
 void CPortal_Player::PlayPaintSounds( const PaintPowerChoiceResultArray& touchedPowers )
