@@ -949,6 +949,20 @@ void C_Prop_Portal::SetIsPortal2( bool bValue )
 	m_bIsPortal2 = bValue;
 }
 
+void C_Prop_Portal::PlacePortal( const Vector &vOrigin, const QAngle &qAngles, float fPlacementSuccess, bool bDelay /*= false*/ )
+{
+	SetAbsOrigin( vOrigin );
+	SetAbsAngles( qAngles );
+	m_vDelayedPosition = vOrigin;
+	PortalMoved();
+	UpdateOriginPlane();
+}
+
+void C_Prop_Portal::DelayedPlacementThink( void )
+{
+	// Portal activation and resting-surface validation are server authoritative.
+}
+
 bool C_Prop_Portal::IsActivedAndLinked( void ) const
 {
 	return ( m_bActivated && m_hLinkedPortal.Get() != NULL );
