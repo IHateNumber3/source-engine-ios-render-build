@@ -29,7 +29,7 @@
 #else
 #include "c_info_placement_helper.h"
 #include "c_te_effect_dispatch.h"
-#include "c_portal_player.h"
+#include "portal2/c_portal_player.h"
 #include "igameevents.h"
 #include "c_trigger_portal_cleanser.h"
 #include "prediction.h"
