@@ -5,7 +5,7 @@
 //=============================================================================//
 
 #ifdef CLIENT_DLL
-	#include "c_portal_player.h"
+	#include "../../client/portal2/c_portal_player.h"
 #else
 	#include "portal_player.h"
 #endif
