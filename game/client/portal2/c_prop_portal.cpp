@@ -185,6 +185,9 @@ static C_PortalInitHelper s_PortalInitHelper;
 
 C_Prop_Portal::C_Prop_Portal( void )
 {
+	m_vDelayedPosition = vec3_origin;
+	m_nPlacementAttemptParity = 0;
+	m_hFiredByPlayer = NULL;
 	TransformedLighting.m_LightShadowHandle = CLIENTSHADOW_INVALID_HANDLE;
 	CProp_Portal_Shared::AllPortals.AddToTail( this );
 }
