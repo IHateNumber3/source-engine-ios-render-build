@@ -33,7 +33,6 @@ class CTrigger_TractorBeam : public CBaseVPhysicsTrigger, public IMotionEvent, p
 
 public:
 	// ITriggerTractorBeamAutoList
-	IMPLEMENT_AUTO_LIST_GET();
 
 	CTrigger_TractorBeam();
 	~CTrigger_TractorBeam();
