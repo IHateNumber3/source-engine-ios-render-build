@@ -1734,6 +1734,9 @@ void CPortal_Player::UpdatePaintedPower()
 
 void CPortal_Player::UpdateAirInputScaleFadeIn()
 {
+#if PORTAL2_DISABLE_PAINT
+	m_PortalLocal.m_flAirInputScale = 1.0f;
+#else
 	if( !IsInactivePower( GetPaintPower( BOUNCE_POWER ) ) )
 	{
 		const bool shouldReturnFullInput = IsDeactivatingPower( GetPaintPower( BOUNCE_POWER ) ) && GetGroundEntity() != NULL;
@@ -1755,6 +1758,7 @@ void CPortal_Player::UpdateAirInputScaleFadeIn()
 
 	//float inputScale = m_PortalLocal.m_flAirInputScale;
 	//DevMsg( "Input Scale: %f\n", inputScale );
+#endif // PORTAL2_DISABLE_PAINT
 }
 
 
