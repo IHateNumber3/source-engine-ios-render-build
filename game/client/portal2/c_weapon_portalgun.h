@@ -185,6 +185,7 @@ protected:
 	Activity GetPrimaryAttackActivity( void );
 	void FirePortal1( void );
 	void FirePortal2( void );
+	PortalPlacementResult_t FirePortal( bool bPortal2, Vector *pVector = 0 );
 
 	enum EffectType_t
 	{
