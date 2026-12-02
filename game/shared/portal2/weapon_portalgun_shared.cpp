@@ -20,7 +20,7 @@
 #include "physicsshadowclone.h"
 #include "portal_player.h"
 #include "te_effect_dispatch.h"
-#include "basepropdoor.h"
+#include "BasePropDoor.h"
 #include "portal_gamestats.h"
 #include "triggers.h"
 #include "tier0/stackstats.h"
