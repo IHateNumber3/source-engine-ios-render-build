@@ -20,7 +20,6 @@ DECLARE_AUTO_LIST( ITriggerTractorBeamAutoList );
 
 
 class CProjectedTractorBeamEntity;
-class CPaintBlob;
 
 
 //-----------------------------------------------------------------------------
@@ -102,17 +101,7 @@ public:
 	bool IsFromPortal() const { return m_bFromPortal; }
 	bool IsToPortal() const { return m_bToPortal; }
 
-	void SetBeamRadius( float flRadius ) { m_flRadius = flRadius; }
-	const float& GetBeamRadius() { return m_flRadius; }
-
-	// blobs stuff
-	void RemoveDeadBlobs();
-	void RemoveChangedBeamBlobs();
-	void RemoveAllBlobsFromBeam();
-	CUtlVector<CPaintBlob*> m_blobs;
-
-	int GetLastUpdateFrame() const;
-
+	// Entity attachment helpers used by the tractor-beam simulation.
 	void ForceAttachEntity( CBaseEntity *pEntity );
 	void ForceDetachEntity( CBaseEntity *pEntity );
 
@@ -140,7 +129,6 @@ private:
 	CNetworkVector( m_vStart );
 	CNetworkVector( m_vEnd );
 	CNetworkVar( float, m_linearForce );
-	CNetworkVar( float, m_flRadius );	// mainly use for blobs
 	CNetworkVar( bool, m_bReversed );
 	CNetworkVar( bool, m_bFromPortal );
 	CNetworkVar( bool, m_bToPortal );
